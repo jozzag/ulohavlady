@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Čo má robiť štát? (ISSP 2016)</title>
+<meta name="description" content="Porovnajte svoje názory na úlohu vlády s obyvateľmi 32 krajín. Dáta ISSP 2016.">
+<meta name="theme-color" content="#ffc500">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Čo má robiť štát?">
+<meta property="og:description" content="Odpovedzte na 8 otázok a zistite, ako blízko máte k ľuďom na Slovensku a v ďalších 31 krajinách. Dáta ISSP 2016 — Sociologický ústav SAV.">
+<meta property="og:locale" content="sk_SK">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   DESIGN TOKENS — Playdate structure, navy accent
+══════════════════════════════════════ */
+:root {
+  --yellow:    #ffc500;
+  --yellow-dk: #e6b000;
+  --navy:      #1a2f6e;
+  --navy-dk:   #0f1c45;
+  --navy-lt:   #6b8ac9;
+  --navy-grad: linear-gradient(180deg,#2a47a0,#16276a);
+  --charcoal:  #312f27;
+  --white:     #ffffff;
+  --black:     #000000;
+  --gray:      #5f676d;   /* sekundárny text — 5.8:1 na bielej */
+  --muted:     #6f6d64;   /* tlmený text   — 5.2:1 na bielej */
+  --paper:     #f5f3ef;
+  --parchment: #e9e4d9;   /* len linky a rámy, nikdy text */
+  --stone:     #b1afa7;   /* len linky a rámy, nikdy text */
+  --press:     4px;
+  --sand:      #e9e4d9;   /* Playdate: teplá svetlá plocha, bubliny */
+  --fog:       #efefef;
+  --r-pill:    28.5px;    /* Playdate: akcie */
+  --r-tile:    10px;      /* Playdate: obsahové dlaždice */
+  --cta-shadow: 0 2px 8px rgba(0,0,0,.15);
+  /* Distribution segments */
+  /* 4-bodová škála (áno/nie) */
+  --seg4-1: #1a2f6e;  /* určite áno */
+  --seg4-2: #6b8ac9;  /* skôr áno   */
+  --seg4-3: #cfc8b8;  /* skôr nie   */
+  --seg4-4: #8a8271;  /* určite nie */
+  /* 5-bodová škála (výdavky) */
+  --seg5-1: #1a2f6e;  /* oveľa väčšie */
+  --seg5-2: #6b8ac9;  /* väčšie       */
+  --seg5-3: #d8d4cb;  /* rovnaké      */
+  --seg5-4: #c9a86a;  /* menšie       */
+  --seg5-5: #8a6d2f;  /* oveľa menšie */
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; scroll-behavior: smooth; }
+body {
+  background: var(--paper); color: var(--charcoal);
+  font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400; line-height: 1.3; letter-spacing: -0.007em;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+#app { position: relative; min-height: 100vh; }
+
+@keyframes fadeUp  { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
+@keyframes spin    { to   { transform:rotate(360deg) } }
+@keyframes scaleIn { from { opacity:0; transform:scale(.94) } to { opacity:1; transform:scale(1) } }
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ── NOSCRIPT ── */
+.no-js { display:none; min-height:100vh; background:var(--yellow); flex-direction:column; align-items:center; justify-content:center; padding:2rem; text-align:center; }
+.no-js h1 { font-size:2rem; font-weight:800; color:var(--charcoal); margin-bottom:1rem; }
+.no-js p  { font-size:1.1rem; color:var(--charcoal); max-width:400px; }
+
+/* ── INTERSTITIAL ── */
+#interstitial { display:none; position:fixed; inset:0; z-index:300; background:var(--yellow); flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem; }
+#interstitial.show { display:flex; }
+.int-spinner { width:52px; height:52px; border-radius:50%; border:4px solid rgba(49,47,39,.2); border-top-color:var(--charcoal); animation:spin .65s linear infinite; margin-bottom:1.4rem; }
+.int-text { font-size:clamp(1.6rem,6vw,2.2rem); font-weight:900; color:var(--charcoal); letter-spacing:-.04em; }
+.int-sub  { font-size:1.05rem; color:rgba(49,47,39,.82); margin-top:.6rem; font-weight:500; }
+
+/* ══════════════ INTRO — Playdate: celoplošná farba, bez rámov ══════════════ */
+#screen-intro { background:var(--yellow); }
+.intro-hero { min-height:100vh; display:flex; align-items:center; padding:5rem 1.5rem 4rem; }
+.intro-inner { width:100%; max-width:660px; margin-right:auto; animation:fadeUp .45s ease both; }
+.intro-title { font-size:clamp(3.2rem,14vw,6rem); font-weight:900; line-height:.9; letter-spacing:-.05em; color:var(--charcoal); }
+
+/* Bublina s chvostíkom — signature komponent predlohy */
+.intro-dateline { position:relative; background:var(--sand); color:var(--charcoal); border-radius:14px;
+  padding:1.05rem 1.25rem; margin:2.2rem 0 0; font-size:clamp(1rem,4vw,1.15rem); font-weight:600;
+  line-height:1.5; letter-spacing:-.015em; max-width:29em; }
+.intro-dateline::after { content:''; position:absolute; left:2.2rem; bottom:-12px; width:0; height:0;
+  border-left:12px solid transparent; border-right:12px solid transparent; border-top:13px solid var(--sand); }
+.intro-sub { font-size:1.1rem; color:rgba(49,47,39,.88); line-height:1.6; margin:2.2rem 0 2.4rem; max-width:31em; }
+
+/* CTA pilulka: bez čierneho rámu, len mäkký tieň (viď DESIGN.md) */
+.intro-btn { display:inline-block; padding:1.05rem 2.7rem; background:var(--navy); color:var(--white);
+  border:none; border-radius:var(--r-pill); font-family:inherit; font-size:1.15rem; font-weight:700;
+  letter-spacing:-.01em; cursor:pointer; box-shadow:var(--cta-shadow); transition:transform .12s, box-shadow .12s; }
+.intro-btn:hover  { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.22); }
+.intro-btn:active { transform:translateY(1px);  box-shadow:0 1px 4px rgba(0,0,0,.22); }
+.intro-btn:focus-visible { outline:3px solid var(--charcoal); outline-offset:3px; }
+
+.intro-meta { margin-top:3.2rem; font-size:.95rem; color:rgba(49,47,39,.85); line-height:1.7; max-width:32em; }
+.intro-meta a { color:var(--charcoal); text-decoration:underline; text-underline-offset:2px; }
+.intro-scroll { display:inline-block; margin-top:1.6rem; font-size:.95rem; font-weight:700; color:var(--charcoal); text-decoration:underline; text-underline-offset:3px; }
+.intro-note { font-size:.9rem; color:rgba(49,47,39,.85); line-height:1.8; display:flex; flex-direction:column; gap:.3rem; }
+.intro-note a { color:var(--charcoal); text-decoration:underline; text-underline-offset:2px; }
+.intro-note a:hover { color:var(--navy); }
+.intro-note strong { font-weight:800; }
+
+/* Nízke obrazovky: tlačidlo musí zostať nad ohybom aj na starých telefónoch */
+@media(max-height:660px) {
+  .intro-hero { padding-top:1.8rem; padding-bottom:1.8rem; }
+  .intro-title { font-size:clamp(2.2rem,10vw,3.4rem); }
+  .intro-dateline { margin-top:1rem; padding:.75rem .95rem; font-size:.95rem; line-height:1.45; }
+  .intro-dateline::after { left:1.6rem; bottom:-10px; border-left-width:10px; border-right-width:10px; border-top-width:11px; }
+  .intro-sub { margin:1.2rem 0 1.2rem; font-size:.95rem; line-height:1.5; }
+  .intro-btn { padding:.85rem 2.1rem; font-size:1.05rem; }
+  .intro-meta { margin-top:1.8rem; font-size:.88rem; }
+  .intro-scroll { margin-top:1.1rem; }
+}
+
+/* About ISSP */
+.intro-about { background:var(--white); padding:5rem 1.5rem 5.5rem; }
+.about-inner { max-width:660px; margin:0 auto; }
+.about-h { font-size:clamp(1.9rem,5.5vw,2.7rem); font-weight:900; line-height:1.15; letter-spacing:-.035em; color:var(--charcoal); margin-bottom:1.25rem; }
+.about-lead { font-size:1.15rem; font-weight:600; color:var(--charcoal); line-height:1.6; margin-bottom:1rem; }
+.about-p { font-size:1.05rem; color:var(--gray); line-height:1.75; margin-bottom:.9rem; font-weight:400; }
+.about-p strong { color:var(--charcoal); font-weight:700; }
+.about-cta { display:flex; justify-content:center; margin-top:2rem; }
+.btn-about-start { display:inline-block; padding:1rem 2.5rem; background:var(--navy); color:var(--white); border:none; border-radius:var(--r-pill); font-family:inherit; font-size:1.1rem; font-weight:700; letter-spacing:-.01em; cursor:pointer; box-shadow:var(--cta-shadow); transition:transform .12s, box-shadow .12s; }
+.btn-about-start:hover  { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.22); }
+.btn-about-start:active { transform:translateY(1px);  box-shadow:0 1px 4px rgba(0,0,0,.22); }
+.btn-about-start:focus-visible { outline:3px solid var(--charcoal); outline-offset:3px; }
+
+/* ══════════════ QUIZ — Playdate: bez karty, bez rámov, veľké dlaždice ══════════════ */
+#screen-quiz { background:var(--white); }
+.quiz-header { position:fixed; top:0; left:0; right:0; z-index:50; background:var(--charcoal); padding:.85rem 1.25rem; display:flex; align-items:center; gap:.9rem; }
+.qh-logo { font-size:.95rem; font-weight:800; color:var(--yellow); white-space:nowrap; letter-spacing:-.015em; }
+.qh-seg { flex:1; display:flex; gap:4px; }
+.qh-seg i { flex:1; height:9px; border-radius:2px; background:rgba(255,255,255,.2); transition:background .25s ease; }
+.qh-seg i.on  { background:var(--yellow); }
+.qh-seg i.now { background:rgba(255,197,0,.45); }
+.qh-counter { font-size:.9rem; font-weight:700; color:rgba(255,255,255,.85); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.quiz-body { max-width:660px; width:100%; margin:0 auto; padding:calc(58px + 2.6rem) 1.25rem 5rem; flex:1; }
+.q-card { background:none; border:none; padding:0; animation:pop .3s cubic-bezier(.2,.9,.3,1.15); }
+@keyframes pop { from { opacity:0; transform:scale(.96) translateY(10px) } to { opacity:1; transform:none } }
+.q-intro { font-size:1rem; font-weight:500; color:var(--gray); margin-bottom:.5rem; line-height:1.55; }
+.q-spendnote { margin-top:.3rem; margin-bottom:1.2rem; }
+.q-stem { font-size:clamp(1.45rem,6vw,1.9rem); font-weight:800; line-height:1.22; color:var(--charcoal); margin-bottom:.7rem; letter-spacing:-.035em; }
+.q-stem strong { color:var(--navy); font-weight:800; }
+.q-hint { font-size:.95rem; font-weight:500; color:var(--muted); margin-bottom:1.1rem; }
+
+/* Odpovede ako plné dlaždice: žiadny rám, stav nesie výplň plus značka */
+.q-opts { display:flex; flex-direction:column; gap:.6rem; }
+.q-opt { display:flex; align-items:center; gap:1rem; padding:1.15rem 1.25rem; border:none; border-radius:var(--r-tile); cursor:pointer; background:var(--sand); transition:background .12s, transform .12s; user-select:none; -webkit-tap-highlight-color:transparent; min-height:62px; outline:none; }
+.q-opt:hover { background:#ded8c9; }
+.q-opt:active { transform:scale(.985); }
+.q-opt.sel   { background:var(--navy); }
+.q-opt:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
+.opt-radio { width:26px; height:26px; border-radius:50%; border:2.5px solid rgba(49,47,39,.35); flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all .12s; }
+.q-opt:hover .opt-radio { border-color:rgba(49,47,39,.6); }
+.q-opt.sel .opt-radio { border-color:var(--white); background:var(--white); }
+.q-opt.sel .opt-radio::after { content:''; display:block; width:11px; height:6px; border-left:3px solid var(--navy); border-bottom:3px solid var(--navy); transform:rotate(-45deg) translate(1px,-2px); }
+.opt-label { font-size:1.1rem; font-weight:600; color:var(--charcoal); flex:1; letter-spacing:-.015em; }
+.q-opt.sel .opt-label { color:var(--white); font-weight:700; }
+
+.q-nav { display:flex; justify-content:space-between; align-items:center; margin-top:2rem; gap:.5rem; }
+.btn-prev { font-size:1rem; font-weight:700; color:var(--muted); background:none; border:none; cursor:pointer; display:flex; align-items:center; gap:.4rem; padding:.7rem .2rem; transition:color .1s; -webkit-tap-highlight-color:transparent; letter-spacing:-.01em; font-family:inherit; }
+.btn-prev:hover { color:var(--charcoal); }
+.btn-prev:focus-visible { outline:3px solid var(--navy); outline-offset:2px; border-radius:4px; }
+.btn-next { display:flex; align-items:center; gap:.55rem; padding:.95rem 2rem; background:var(--navy); color:var(--white); border:none; border-radius:var(--r-pill); font-family:inherit; font-size:1.05rem; font-weight:700; letter-spacing:-.01em; cursor:pointer; box-shadow:var(--cta-shadow); transition:transform .12s, box-shadow .12s, opacity .15s; opacity:.3; pointer-events:none; white-space:nowrap; }
+.btn-next.on { opacity:1; pointer-events:auto; }
+.btn-next.on:hover  { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.22); }
+.btn-next.on:active { transform:translateY(1px);  box-shadow:0 1px 4px rgba(0,0,0,.22); }
+.btn-next:focus-visible { outline:3px solid var(--charcoal); outline-offset:3px; }
+
+/* ══════════════ RESULTS ══════════════ */
+#screen-results { background:var(--paper); }
+.res-hero { background:var(--charcoal); color:var(--white); padding:4.5rem 1.5rem 3.8rem; text-align:center; position:relative; overflow:hidden; flex-shrink:0; }
+.res-hero::before { content:''; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(circle,rgba(255,197,0,.07) 1px,transparent 1px); background-size:20px 20px; }
+.res-hero-inner { position:relative; z-index:1; max-width:640px; margin:0 auto; }
+.res-title { font-size:clamp(2rem,7vw,3.2rem); font-weight:900; line-height:1.12; letter-spacing:-.035em; color:var(--white); margin-bottom:.8rem; animation:fadeUp .4s ease both .2s; }
+.res-title em { font-style:normal; color:var(--yellow); }
+.res-desc { font-size:1.05rem; color:rgba(255,255,255,.8); max-width:520px; margin:0 auto; animation:fadeUp .4s ease both .3s; line-height:1.6; font-weight:400; }
+
+/* Dve čísla v hlavičke — bez boxov, oddelené vlasovou linkou */
+.hero-nums { display:flex; justify-content:center; margin-top:2rem; animation:fadeUp .4s ease both .4s; }
+.hn-item { padding:0 1.4rem; max-width:220px; }
+.hn-item + .hn-item { border-left:1.5px solid rgba(255,255,255,.28); }
+.hn-big { font-size:clamp(2.4rem,9vw,3.2rem); font-weight:900; letter-spacing:-.04em; line-height:1; color:var(--yellow); }
+.hn-lab { font-size:.9rem; font-weight:400; color:rgba(255,255,255,.8); margin-top:.4rem; line-height:1.35; }
+.hn-item.secondary .hn-big { color:var(--white); }
+
+.res-body { max-width:780px; width:100%; margin:0 auto; padding:2rem 1rem 5rem; flex:1; }
+
+/* ── Scatter ── */
+.scatter-section { max-width:780px; width:100%; margin:0 auto; padding:2rem 1rem 0; }
+.scatter-card { background:var(--white); border:2px solid var(--black); border-bottom:var(--press) solid var(--black); border-radius:10px; overflow:hidden; }
+.scatter-head { padding:1.25rem 1.5rem 1rem; border-bottom:2px solid var(--parchment); background:var(--yellow); }
+.scatter-head h3 { font-size:1.15rem; font-weight:800; color:var(--charcoal); margin-bottom:.35rem; letter-spacing:-.025em; }
+.scatter-head p  { font-size:.84rem; color:rgba(49,47,39,.82); line-height:1.55; margin:0; }
+.scatter-wrap { position:relative; padding:1rem; background:var(--white); }
+.scatter-canvas-wrap { position:relative; }
+.scatter-svg { display:block; width:100%; overflow:visible; }
+.scatter-axis-x { text-align:center; font-size:.75rem; font-weight:600; color:var(--gray); margin-top:.4rem; }
+.scatter-axis-y-mobile { display:none; font-size:.75rem; font-weight:600; color:var(--gray); margin-bottom:.4rem; }
+.scatter-axis-y-wrap { position:absolute; left:-1.4rem; top:0; bottom:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.scatter-axis-y { font-size:.75rem; font-weight:600; color:var(--gray); white-space:nowrap; transform:rotate(-90deg); }
+.sc-tooltip { position:fixed; background:var(--charcoal); color:var(--white); border:2px solid var(--black); border-radius:6px; padding:.5rem .75rem; font-size:.78rem; line-height:1.45; pointer-events:none; z-index:9999; max-width:190px; box-shadow:3px 3px 0 var(--black); transition:opacity .1s; }
+.sc-tooltip strong { display:block; font-size:.85rem; margin-bottom:.1rem; font-weight:800; }
+.scatter-legend { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; padding:.75rem 1.5rem 1rem; font-size:.78rem; color:var(--gray); border-top:2px solid var(--parchment); }
+.sc-leg { display:flex; align-items:center; gap:.4rem; font-weight:500; }
+.sc-leg-dot { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+.sc-quad { font-size:9.5px; fill:var(--muted); opacity:.85; font-family:inherit; font-weight:600; }
+.scatter-note { font-size:.78rem; color:var(--muted); padding:0 1.5rem 1rem; line-height:1.55; margin-top:-.4rem; }
+.pctl { border-top:2px solid var(--parchment); padding:1.1rem 1.5rem 1.2rem; }
+.pctl-h { font-size:.95rem; font-weight:800; color:var(--charcoal); letter-spacing:-.02em; margin-bottom:.55rem; }
+.pctl-row { font-size:.88rem; color:var(--gray); line-height:1.6; }
+.pctl-row + .pctl-row { margin-top:.35rem; }
+.pctl-row b { color:var(--navy); font-weight:800; font-size:1.05rem; }
+.pctl-note { font-size:.78rem; color:var(--muted); line-height:1.55; margin-top:.6rem; }
+.scatter-scroll-hint { text-align:center; font-size:.8rem; font-weight:600; color:var(--muted); padding:.75rem 0 1.5rem; display:flex; align-items:center; justify-content:center; gap:.4rem; }
+
+/* ── SK Spotlight ── */
+.sk-card { background:var(--yellow); border:2px solid var(--black); border-bottom:var(--press) solid var(--black); border-radius:10px; padding:1.75rem 1.5rem; margin-bottom:1.5rem; }
+.sk-card-head { display:flex; align-items:center; gap:.75rem; margin-bottom:1.2rem; }
+.sk-flag  { font-size:1.8rem; }
+.sk-name  { font-size:1.25rem; font-weight:900; color:var(--charcoal); letter-spacing:-.025em; }
+.sk-modal-row { display:flex; margin-bottom:1.3rem; padding-top:1rem; border-top:2px solid rgba(0,0,0,.25); }
+.sk-modal-box { flex:1; padding-right:1rem; }
+.sk-modal-box + .sk-modal-box { border-left:1.5px solid rgba(0,0,0,.22); padding-left:1rem; padding-right:0; }
+.sk-modal-big { font-size:1.9rem; font-weight:900; color:var(--charcoal); line-height:1; letter-spacing:-.04em; white-space:nowrap; }
+.sk-modal-desc { font-size:.82rem; color:rgba(49,47,39,.82); line-height:1.45; margin-top:.35rem; }
+.sk-perq-list { display:flex; flex-direction:column; gap:.6rem; margin-bottom:.8rem; }
+.sk-perq-row { padding:.7rem .85rem; background:rgba(255,255,255,.62); border:1.5px solid rgba(0,0,0,.14); border-radius:6px; }
+.sk-perq-q { font-size:.85rem; font-weight:700; color:var(--charcoal); margin-bottom:.3rem; line-height:1.4; }
+.sk-perq-your { font-size:.82rem; color:rgba(49,47,39,.86); line-height:1.55; }
+.sk-perq-modal { font-size:.79rem; color:rgba(49,47,39,.78); margin-top:.2rem; padding-left:.8rem; border-left:2px solid rgba(0,0,0,.2); }
+/* značka namiesto „badge čipu" */
+.sk-mark { font-weight:700; white-space:nowrap; }
+.sk-mark::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:.35rem; vertical-align:baseline; }
+.mark-match::before { background:var(--navy); }
+.mark-dir::before   { background:var(--navy-lt); }
+.mark-diff::before  { background:rgba(49,47,39,.35); }
+.sk-note { font-size:.78rem; color:rgba(49,47,39,.8); line-height:1.55; border-top:1.5px solid rgba(0,0,0,.18); padding-top:.7rem; margin-top:.5rem; }
+
+/* ── Section headers ── */
+.sec-h { font-size:1.35rem; font-weight:900; color:var(--charcoal); margin:2.5rem 0 1rem; padding-bottom:.5rem; border-bottom:3px solid var(--yellow); letter-spacing:-.025em; }
+.sec-h span { display:block; font-size:.85rem; font-weight:500; color:var(--muted); letter-spacing:-.005em; margin-top:.25rem; }
+
+/* ── Twin cards ── */
+.twin-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
+@media(max-width:560px) { .twin-cards { grid-template-columns:1fr; } }
+.twin-card { background:var(--white); border:2px solid var(--black); border-bottom:var(--press) solid var(--black); border-radius:10px; padding:1.4rem; }
+.twin-card.closest  { border-top:5px solid var(--navy); }
+.twin-card.furthest { border-top:5px solid var(--stone); }
+.tc-label { font-size:.8rem; font-weight:600; color:var(--muted); margin-bottom:.5rem; }
+.tc-flag { font-size:2rem; line-height:1.1; }
+.tc-name { font-size:1.2rem; font-weight:900; color:var(--charcoal); margin:.15rem 0 .8rem; letter-spacing:-.025em; }
+.tc-pair { display:flex; margin-bottom:.7rem; padding-top:.7rem; border-top:2px solid var(--parchment); }
+.tc-num  { flex:1; padding-right:.75rem; }
+.tc-num + .tc-num { border-left:1.5px solid var(--parchment); padding-left:.75rem; padding-right:0; }
+.tc-num-big { font-size:1.5rem; font-weight:900; color:var(--navy); letter-spacing:-.035em; line-height:1; }
+.tc-num.dir .tc-num-big { color:var(--charcoal); }
+.tc-num-lab { font-size:.78rem; font-weight:500; color:var(--muted); margin-top:.3rem; line-height:1.35; }
+.tc-ref { font-size:.79rem; color:var(--muted); border-top:1.5px solid var(--parchment); padding-top:.5rem; margin-top:.5rem; font-weight:400; line-height:1.55; }
+.tc-context { font-size:.79rem; color:var(--muted); margin-top:.4rem; line-height:1.55; }
+.tc-tie { font-size:.79rem; color:var(--charcoal); background:rgba(255,197,0,.25); border:1.5px solid rgba(255,197,0,.7); border-radius:6px; padding:.5rem .65rem; margin-bottom:.6rem; line-height:1.5; font-weight:500; }
+
+/* ── Per-question blocks (rozkliknuteľné) ── */
+.qrb { background:var(--white); border:2px solid var(--black); border-bottom:var(--press) solid var(--black); border-radius:10px; margin-bottom:1rem; overflow:hidden; }
+.qrb-head { padding:1.1rem 1.3rem; background:var(--paper); cursor:pointer; list-style:none; display:flex; gap:.9rem; align-items:flex-start; -webkit-tap-highlight-color:transparent; }
+.qrb-head::-webkit-details-marker { display:none; }
+.qrb[open] .qrb-head { border-bottom:2px solid var(--parchment); }
+.qrb-head:focus-visible { outline:3px solid var(--navy); outline-offset:-3px; }
+.qrb-headmain { flex:1; min-width:0; }
+.qrb-q { font-size:1rem; font-weight:700; line-height:1.4; color:var(--charcoal); letter-spacing:-.015em; }
+.qrb-sum { font-size:.84rem; color:var(--gray); margin-top:.4rem; line-height:1.5; }
+.qrb-sum b { color:var(--navy); font-weight:800; }
+.qrb-ans { display:inline-flex; align-items:center; gap:.35rem; margin-top:.5rem; font-size:.8rem; font-weight:700; color:var(--white); background:var(--navy); border-radius:5px; padding:.22rem .7rem; letter-spacing:-.01em; }
+.qrb-chev { flex-shrink:0; margin-top:.15rem; color:var(--muted); transition:transform .2s; }
+.qrb[open] .qrb-chev { transform:rotate(180deg); }
+.qrb-body { padding:1.1rem 1.3rem 1.4rem; }
+.qrb-intro { font-size:.82rem; font-weight:500; color:var(--muted); margin-bottom:.3rem; line-height:1.45; }
+
+.qrb-stem { font-size:.95rem; font-weight:600; color:var(--charcoal); line-height:1.45; margin-bottom:1rem; padding-bottom:.9rem; border-bottom:2px solid var(--parchment); letter-spacing:-.01em; }
+
+/* Stacked distribution */
+.stack-legend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; margin-bottom:.7rem; font-size:.76rem; color:var(--gray); }
+.sl-i { display:flex; align-items:center; gap:.35rem; font-weight:500; }
+.sl-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+.stack-head { display:grid; grid-template-columns:minmax(78px,104px) minmax(90px,1fr) auto auto; gap:.35rem .45rem; font-size:.7rem; font-weight:600; color:var(--muted); margin-bottom:.4rem; padding-bottom:.3rem; border-bottom:1.5px solid var(--parchment); }
+.stack-head div { white-space:nowrap; overflow:hidden; }
+.stack-head div:nth-child(3), .stack-head div:nth-child(4) { text-align:right; }
+.stack-row { display:grid; grid-template-columns:minmax(78px,104px) minmax(90px,1fr) auto auto; align-items:center; gap:.35rem .45rem; margin-bottom:.34rem; }
+.stack-country { font-size:.79rem; font-weight:500; color:var(--gray); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.stack-row.hl .stack-country { color:var(--charcoal); font-weight:800; }
+.stack-bar { display:flex; height:16px; border-radius:3px; overflow:hidden; border:1px solid var(--stone); background:var(--paper); }
+.stack-row.hl .stack-bar { border-color:var(--navy); }
+.seg { height:100%; }
+.seg.s4-1{background:var(--seg4-1)} .seg.s4-2{background:var(--seg4-2)}
+.seg.s4-3{background:var(--seg4-3)} .seg.s4-4{background:var(--seg4-4)}
+.seg.s5-1{background:var(--seg5-1)} .seg.s5-2{background:var(--seg5-2)}
+.seg.s5-3{background:var(--seg5-3)} .seg.s5-4{background:var(--seg5-4)} .seg.s5-5{background:var(--seg5-5)}
+.seg.divide { border-right:2px solid var(--charcoal); }
+.seg.you { box-shadow:inset 0 0 0 2px var(--yellow); }
+.stack-exact { font-size:.76rem; font-weight:800; color:var(--navy); text-align:right; font-variant-numeric:tabular-nums; }
+.stack-dir   { font-size:.76rem; font-weight:600; color:var(--gray); text-align:right; font-variant-numeric:tabular-nums; }
+.stack-note { font-size:.79rem; color:var(--gray); margin-top:.8rem; line-height:1.6; padding-top:.7rem; border-top:1.5px solid var(--parchment); font-weight:400; }
+.stack-note strong { color:var(--charcoal); font-weight:700; }
+
+/* ── Country overview ── */
+.country-map { background:var(--white); border:2px solid var(--black); border-bottom:var(--press) solid var(--black); border-radius:10px; padding:1.5rem; margin-bottom:1.2rem; }
+.cg-groups { display:flex; flex-direction:column; gap:1.25rem; }
+.cg-group-label { font-size:.82rem; font-weight:700; color:var(--charcoal); margin-bottom:.5rem; }
+.cg-chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+.cg-chip { display:flex; align-items:center; gap:.3rem; font-size:.78rem; font-weight:600; padding:.3rem .75rem; border-radius:99px; border:1.5px solid transparent; letter-spacing:-.01em; }
+.cg-chip.sim { background:rgba(26,47,110,.08); border-color:rgba(26,47,110,.32); color:var(--navy); }
+.cg-chip.mix { background:var(--paper); border-color:var(--parchment); color:var(--gray); }
+.cg-chip.dif { background:var(--white); border-color:var(--parchment); color:var(--muted); }
+.country-note { font-size:.79rem; color:var(--muted); margin-top:1rem; line-height:1.6; border-top:1.5px solid var(--parchment); padding-top:.75rem; font-weight:400; }
+
+/* ── Metodika (rozkliknuteľná, na spodku) ── */
+.method-box { background:var(--white); border:2px solid var(--parchment); border-radius:8px; margin-top:2rem; overflow:hidden; }
+.method-head { padding:1.1rem 1.4rem; cursor:pointer; list-style:none; display:flex; gap:.9rem; align-items:flex-start; -webkit-tap-highlight-color:transparent; }
+.method-head::-webkit-details-marker { display:none; }
+.method-box[open] .method-head { border-bottom:2px solid var(--parchment); }
+.method-head:focus-visible { outline:3px solid var(--navy); outline-offset:-3px; }
+.method-headmain { flex:1; min-width:0; }
+.method-h { font-size:1rem; font-weight:900; color:var(--charcoal); letter-spacing:-.02em; }
+.method-chev { flex-shrink:0; margin-top:.2rem; color:var(--muted); transition:transform .2s; }
+.method-box[open] .method-chev { transform:rotate(180deg); }
+.method-body { padding:1.1rem 1.4rem 1.3rem; font-size:.84rem; line-height:1.7; color:var(--gray); font-weight:400; }
+.method-body a { color:var(--navy); text-decoration:underline; text-underline-offset:2px; }
+.method-body strong { color:var(--charcoal); font-weight:700; }
+.method-body p + p { margin-top:.7rem; }
+.data-age-badge { display:inline-flex; align-items:center; gap:.4rem; background:rgba(255,197,0,.25); border:1.5px solid rgba(255,197,0,.7); border-radius:4px; padding:.25rem .65rem; font-size:.79rem; font-weight:600; color:var(--charcoal); margin-top:.5rem; line-height:1.4; }
+
+/* ── Share bar ── */
+/* Celoplošné pásy na konci — Playdate rytmus: žltý, potom tmavý */
+.outro-restart { background:var(--yellow); padding:3.6rem 1.5rem; text-align:center; }
+.restart-lead { font-size:clamp(1.35rem,5.5vw,1.9rem); font-weight:900; color:var(--charcoal); letter-spacing:-.035em; line-height:1.2; margin-bottom:1.5rem; max-width:16em; margin-left:auto; margin-right:auto; }
+.btn-restart { display:inline-flex; align-items:center; gap:.55rem; padding:1rem 2.3rem; border:none; border-radius:var(--r-pill); font-family:inherit; font-size:1.1rem; font-weight:700; letter-spacing:-.01em; cursor:pointer; background:var(--charcoal); color:var(--white); box-shadow:var(--cta-shadow); transition:transform .12s, box-shadow .12s; }
+.btn-restart:hover  { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.22); }
+.btn-restart:active { transform:translateY(1px);  box-shadow:0 1px 4px rgba(0,0,0,.22); }
+.btn-restart:focus-visible { outline:3px solid var(--charcoal); outline-offset:3px; }
+.outro-institute { background:var(--charcoal); color:var(--white); padding:3.6rem 1.5rem 4rem; }
+.outro-method { background:var(--paper); padding:2.5rem 1.25rem 4.5rem; }
+.outro-method .method-box { max-width:780px; margin:0 auto; }
+
+/* ── Institute CTA ── */
+.institute-card { max-width:660px; margin:0 auto; display:flex; flex-direction:column; gap:1.1rem; }
+.ic-heading { font-size:clamp(1.5rem,5.5vw,2rem); font-weight:900; line-height:1.15; letter-spacing:-.03em; }
+.ic-body { font-size:1.02rem; color:rgba(255,255,255,.82); line-height:1.65; font-weight:400; }
+.ic-links { display:flex; flex-wrap:wrap; gap:.6rem; }
+.ic-link { display:inline-flex; align-items:center; gap:.4rem; padding:.65rem 1.3rem; font-size:.95rem; font-weight:700; letter-spacing:-.01em; border:none; border-radius:var(--r-pill); color:var(--white); text-decoration:none; background:rgba(255,255,255,.14); transition:transform .12s, background .12s; }
+.ic-link:hover { background:rgba(255,255,255,.24); transform:translateY(-2px); }
+.ic-link:active { transform:translateY(1px); }
+.ic-link:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+.ic-link.primary { background:var(--yellow); color:var(--charcoal); box-shadow:var(--cta-shadow); }
+.ic-link.primary:hover { background:var(--yellow-dk); }
+
+/* ── Responsive ── */
+@media(max-width:480px) {
+  .stack-head,.stack-row { grid-template-columns:minmax(70px,92px) minmax(70px,1fr) auto auto; gap:.3rem .3rem; }
+  .stack-country { font-size:.71rem; }
+  .stack-exact,.stack-dir { font-size:.7rem; }
+  .stack-head { font-size:.6rem; }
+  .q-card,.qrb,.twin-card,.country-map,.sk-card,.scatter-card { border-radius:7px; }
+  .qrb-head { padding:.95rem 1rem; }
+  .qrb-body { padding:.9rem 1rem 1.1rem; }
+  .twin-cards { gap:.75rem; }
+  .btn-next { padding:.8rem 1.2rem; font-size:.9rem; }
+
+  .outro-institute { padding:2.6rem 1.25rem 3rem; }
+  .outro-restart { padding:2.6rem 1.25rem; }
+  .scatter-axis-y-wrap { display:none; }
+  .scatter-axis-y-mobile { display:block; }
+  .scatter-head,.scatter-legend,.scatter-note,.pctl { padding-left:1.1rem; padding-right:1.1rem; }
+  .hn-item { padding:0 .9rem; }
+  .hn-big { font-size:1.8rem; }
+  .sk-modal-big { font-size:1.6rem; }
+  .intro-hero { padding:4rem 1.25rem 3rem; }
+  .pctl { padding-left:1.1rem; padding-right:1.1rem; }
+}
+@media(max-width:360px) {
+  .stack-head,.stack-row { grid-template-columns:minmax(50px,66px) minmax(60px,1fr) auto auto; }
+  .stack-country { font-size:.68rem; }
+  .stack-country .cflag { display:none; }
+  .stack-head { font-size:.56rem; }
+  .stack-exact,.stack-dir { font-size:.66rem; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<noscript>
+<div class="no-js">
+  <h1>Potrebujete JavaScript</h1>
+  <p>Táto aplikácia vyžaduje povolený JavaScript. Prosím, zapnite ho vo svojom prehliadači.</p>
+</div>
+</noscript>
+
+<div id="interstitial" role="status" aria-live="polite">
+  <div class="int-spinner"></div>
+  <div class="int-text">Počítame výsledky…</div>
+  <div class="int-sub">Porovnávame vaše odpovede s 32 krajinami</div>
+</div>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<section id="screen-intro" class="screen active">
+
+  <div class="intro-hero">
+    <div class="intro-inner">
+      <h1 class="intro-title">Čo má<br>robiť štát?</h1>
+      <p class="intro-dateline">Osem otázok o tom, za čo má byť zodpovedná vláda a na čo má míňať peniaze. Potom si svoje odpovede porovnáte s ľuďmi na Slovensku a vo svete.</p>
+      <p class="intro-sub">Rovnaké otázky kladie medzinárodný výskum ISSP od roku 1985. Naposledy v roku 2016, keď odpovedalo 44 700 ľudí v 32 krajinách, takže sa porovnáte s názormi spred desiatich rokov. Budúci rok pribudne nová vlna.</p>
+      <button class="intro-btn" onclick="startQuiz()">Začať kvíz</button>
+      <p class="intro-meta">Prieskum na Slovensku realizuje <a href="https://sociologia.sav.sk/" target="_blank" rel="noopener">Sociologický ústav SAV, v. v. i.</a></p>
+      <a class="intro-scroll" href="#o-vyskume">Čo je ISSP?</a>
+    </div>
+  </div>
+
+  <div class="intro-about" id="o-vyskume">
+    <div class="about-inner">
+      <h2 class="about-h">Čo si myslia ľudia na Slovensku a vo svete?</h2>
+      <p class="about-lead">Ako sa naše názory menia a v čom sa podobáme či líšime od ľudí v iných krajinách?</p>
+      <p class="about-p">Na tieto otázky hľadá odpovede <strong>Medzinárodný program sociálneho výskumu (ISSP)</strong>. Vznikol v roku 1984, zapojilo sa doň už viac ako milión ľudí a každý rok skúma inú tému zo života spoločnosti: prácu a rodinu, životné prostredie, úlohu štátu.</p>
+      <p class="about-p">Otázky o úlohe štátu, z ktorých vychádza tento kvíz, kladie ISSP od roku 1985, zatiaľ v piatich vlnách: 1985, 1990, 1996, 2006 a 2016. Vďaka tomu sa dá sledovať, ako sa naše postoje v priebehu rokov menia a ako sa na rovnaké otázky pozerajú ľudia v rôznych krajinách. <strong>Slovensko v ISSP zastupuje Sociologický ústav SAV, v. v. i.</strong></p>
+
+      <div class="about-cta">
+        <button class="btn-about-start" onclick="startQuiz()">Začať kvíz</button>
+      </div>
+
+      <div class="intro-note" style="margin:2.2rem auto 0;text-align:center;align-items:center">
+        <div>Kompletné dáta: <a href="https://www.gesis.org/en/issp/data-and-documentation/role-of-government/2016" target="_blank" rel="noopener">ISSP 2016 Role of Government (GESIS)</a></div>
+        <div>Slovenské dáta: <a href="https://sasd.sav.sk/sk/data_katalog.php" target="_blank" rel="noopener">Slovenský archív sociálnych dát (SASD)</a></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<section id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="qh-logo">Úloha vlády</div>
+    <div class="qh-seg" id="qh-seg" aria-hidden="true"></div>
+    <div class="qh-counter" id="qh-counter">1 / 8</div>
+  </div>
+  <div class="quiz-body" id="quiz-body"></div>
+</section>
+
+<!-- ══════════════ RESULTS ══════════════ -->
+<section id="screen-results" class="screen">
+  <div class="res-hero">
+    <div class="res-hero-inner">
+      <h2 class="res-title" id="res-title">Výsledky</h2>
+      <p class="res-desc" id="res-desc"></p>
+      <div class="hero-nums" id="hero-nums"></div>
+    </div>
+  </div>
+  <div class="scatter-section">
+    <div class="scatter-card">
+      <div class="scatter-head">
+        <h3>Kde stojíte na mape krajín?</h3>
+        <p>Každá krajina je jeden bod. Vodorovná os je <strong>sociálna ochrana a prerozdeľovanie</strong> (nezamestnaní, príjmové rozdiely, bývanie, výdavky na podporu). Zvislá os je <strong>regulácia a verejné statky</strong> (ceny, životné prostredie, kultúra, obrana). Čím ďalej vpravo a vyššie, tým väčšia podpora štátu.</p>
+      </div>
+      <div class="scatter-wrap">
+        <div class="scatter-axis-y-mobile">↑ vyššie = viac regulácie a verejných statkov</div>
+        <div class="scatter-axis-y-wrap"><div class="scatter-axis-y">Regulácia a verejné statky →</div></div>
+        <div class="scatter-canvas-wrap">
+          <svg id="scatter-svg" class="scatter-svg" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rozptylový graf pozícií krajín podľa postoja k úlohe štátu"></svg>
+        </div>
+        <div class="scatter-axis-x">Sociálna ochrana a prerozdeľovanie →</div>
+      </div>
+      <div class="scatter-legend">
+        <div class="sc-leg"><div class="sc-leg-dot" style="background:#1a2f6e"></div>Vaša pozícia</div>
+        <div class="sc-leg"><div class="sc-leg-dot" style="background:#e05252"></div>Slovensko</div>
+        <div class="sc-leg"><div class="sc-leg-dot" style="background:#8a9ab5"></div>Ostatné krajiny</div>
+      </div>
+      <p class="scatter-note" id="scatter-frame-note"></p>
+      <div class="pctl" id="pctl"></div>
+    </div>
+    <div class="scatter-scroll-hint">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Podrobné výsledky nižšie
+    </div>
+  </div>
+  <div class="res-body" id="res-body"></div>
+  <div id="res-outro"></div>
+</section>
+
+</div>
+
+<script>
+/* ISSP 2016 „Role of Government V" (ZA6900 v2.0.0, GESIS) — vážené národnou váhou WEIGHT.
+   Vygenerované priamo z originálneho SPSS súboru.
+   Q6x (výdavky):        [oveľa väčšie, väčšie, rovnaké, menšie, oveľa menšie]
+   Q7x (zodpovednosť):   [určite áno, skôr áno, skôr nie, určite nie]
+   32 krajín, N = 44 711.
+   Vynechané sú Gruzínsko, Island a Filipíny — v ich národnom dotazníku sa jedna
+   z ôsmich použitých otázok nekládla (v dátach kód 0 = NAV), takže ich nemožno
+   porovnávať rovnakým meradlom ako ostatné krajiny. */
+const D = {
+  "AU|Austrália":{"Q7f": [12.7, 42.6, 29.3, 15.4], "Q6g": [3.3, 14.2, 37.8, 28.7, 16.0], "Q7g": [31.1, 28.9, 23.7, 16.3], "Q6e": [9.8, 20.6, 44.0, 18.8, 6.7], "Q7i": [20.4, 52.9, 18.2, 8.5], "Q6a": [16.5, 34.4, 37.0, 9.3, 2.8], "Q7b": [34.0, 44.9, 15.4, 5.6], "Q6h": [3.8, 12.1, 40.8, 24.7, 18.7]},
+  "BE|Belgicko":{"Q7f": [15.4, 41.6, 32.9, 10.1], "Q6g": [3.7, 10.8, 40.0, 30.1, 15.3], "Q7g": [47.2, 33.3, 13.9, 5.5], "Q6e": [5.3, 13.6, 43.8, 26.4, 10.8], "Q7i": [28.5, 51.4, 16.6, 3.5], "Q6a": [17.0, 34.5, 41.3, 5.7, 1.6], "Q7b": [42.7, 43.3, 10.6, 3.4], "Q6h": [4.9, 14.1, 46.0, 23.1, 11.9]},
+  "CH|Švajčiarsko":{"Q7f": [6.7, 65.7, 25.2, 2.3], "Q6g": [3.5, 23.0, 63.7, 9.4, 0.4], "Q7g": [15.8, 53.5, 25.8, 5.0], "Q6e": [1.4, 9.4, 35.5, 35.9, 17.9], "Q7i": [12.0, 57.7, 26.3, 4.0], "Q6a": [13.9, 38.2, 41.3, 5.5, 1.1], "Q7b": [16.5, 53.8, 25.3, 4.4], "Q6h": [3.7, 15.0, 55.6, 22.1, 3.6]},
+  "CL|Čile":{"Q7f": [56.1, 29.7, 10.8, 3.4], "Q6g": [22.4, 48.3, 20.5, 7.6, 1.1], "Q7g": [69.8, 23.1, 4.7, 2.3], "Q6e": [7.6, 14.1, 38.2, 28.8, 11.3], "Q7i": [66.6, 24.0, 7.6, 1.8], "Q6a": [17.7, 47.0, 27.8, 6.9, 0.5], "Q7b": [74.9, 17.8, 5.1, 2.2], "Q6h": [13.4, 35.7, 36.7, 12.4, 1.8]},
+  "CZ|Česko":{"Q7f": [11.4, 37.4, 30.8, 20.4], "Q6g": [5.3, 17.3, 44.1, 22.9, 10.4], "Q7g": [28.3, 37.0, 24.7, 10.1], "Q6e": [7.5, 22.9, 47.6, 16.7, 5.3], "Q7i": [16.9, 46.9, 27.5, 8.7], "Q6a": [7.0, 28.3, 55.0, 7.6, 2.1], "Q7b": [27.7, 43.8, 20.3, 8.2], "Q6h": [2.4, 15.8, 56.0, 19.2, 6.6]},
+  "DE|Nemecko":{"Q7f": [14.5, 57.9, 22.8, 4.7], "Q6g": [7.8, 25.3, 53.1, 12.3, 1.4], "Q7g": [32.0, 47.5, 17.6, 2.9], "Q6e": [7.8, 21.0, 37.5, 25.9, 7.7], "Q7i": [18.0, 60.4, 19.8, 1.9], "Q6a": [21.3, 39.4, 33.5, 5.2, 0.7], "Q7b": [20.9, 48.1, 26.1, 5.0], "Q6h": [5.5, 20.5, 47.3, 21.3, 5.3]},
+  "DK|Dánsko":{"Q7f": [26.3, 49.0, 18.2, 6.6], "Q6g": [4.8, 20.5, 52.2, 18.0, 4.6], "Q7g": [28.7, 27.1, 24.4, 19.7], "Q6e": [2.7, 10.2, 38.2, 30.0, 18.9], "Q7i": [23.1, 45.9, 23.1, 7.9], "Q6a": [17.6, 28.4, 44.1, 7.5, 2.4], "Q7b": [19.6, 45.5, 25.2, 9.7], "Q6h": [2.9, 9.9, 33.3, 31.6, 22.4]},
+  "ES|Španielsko":{"Q7f": [60.3, 35.7, 3.5, 0.5], "Q6g": [17.4, 49.8, 28.1, 3.7, 0.9], "Q7g": [60.8, 28.5, 7.0, 3.8], "Q6e": [3.2, 14.5, 41.2, 28.2, 12.9], "Q7i": [61.3, 33.9, 4.0, 0.8], "Q6a": [14.2, 42.4, 34.7, 7.9, 0.8], "Q7b": [49.2, 34.3, 11.4, 5.0], "Q6h": [9.8, 32.3, 44.5, 11.0, 2.3]},
+  "FI|Fínsko":{"Q7f": [32.7, 49.0, 15.6, 2.7], "Q6g": [5.5, 16.1, 51.1, 21.3, 6.0], "Q7g": [46.1, 32.0, 16.5, 5.4], "Q6e": [6.7, 24.7, 50.5, 12.7, 5.4], "Q7i": [31.9, 54.7, 11.5, 2.0], "Q6a": [8.7, 29.6, 49.7, 9.7, 2.2], "Q7b": [26.1, 43.2, 22.7, 8.0], "Q6h": [2.1, 9.1, 38.0, 32.1, 18.7]},
+  "FR|Francúzsko":{"Q7f": [16.7, 51.5, 23.2, 8.7], "Q6g": [3.6, 9.8, 41.9, 29.8, 15.0], "Q7g": [53.1, 26.7, 13.1, 7.0], "Q6e": [9.0, 19.3, 49.3, 15.6, 6.8], "Q7i": [34.1, 52.1, 10.8, 3.1], "Q6a": [13.1, 28.7, 43.0, 12.4, 2.8], "Q7b": [36.6, 41.9, 15.4, 6.1], "Q6h": [5.0, 10.2, 41.9, 28.2, 14.7]},
+  "GB-GBN|Veľká Británia":{"Q7f": [15.0, 45.2, 29.7, 10.1], "Q6g": [3.0, 13.8, 43.4, 29.1, 10.8], "Q7g": [33.2, 36.8, 21.1, 8.9], "Q6e": [13.5, 27.5, 38.6, 14.1, 6.4], "Q7i": [30.5, 52.5, 14.4, 2.6], "Q6a": [8.8, 34.3, 49.2, 6.7, 0.9], "Q7b": [29.5, 54.5, 12.2, 3.8], "Q6h": [1.9, 12.0, 40.6, 29.9, 15.5]},
+  "HR|Chorvátsko":{"Q7f": [51.8, 37.2, 7.3, 3.6], "Q6g": [17.1, 41.0, 28.8, 9.7, 3.5], "Q7g": [70.0, 21.3, 4.7, 3.9], "Q6e": [11.7, 30.9, 34.9, 16.2, 6.3], "Q7i": [56.9, 37.2, 4.1, 1.8], "Q6a": [19.8, 46.9, 27.4, 4.2, 1.8], "Q7b": [59.0, 26.9, 9.2, 4.9], "Q6h": [12.3, 34.7, 39.1, 10.1, 3.8]},
+  "HU|Maďarsko":{"Q7f": [25.1, 47.4, 21.6, 5.8], "Q6g": [15.7, 28.7, 36.5, 13.2, 5.9], "Q7g": [47.8, 40.1, 10.4, 1.8], "Q6e": [19.7, 30.6, 39.8, 8.1, 1.8], "Q7i": [23.6, 47.8, 24.5, 4.1], "Q6a": [18.9, 40.2, 37.9, 2.0, 0.9], "Q7b": [27.2, 49.4, 19.0, 4.3], "Q6h": [8.6, 23.4, 47.9, 14.1, 6.0]},
+  "IL|Izrael":{"Q7f": [25.8, 40.0, 27.1, 7.1], "Q6g": [15.5, 25.0, 38.9, 14.6, 6.1], "Q7g": [48.9, 36.7, 12.7, 1.7], "Q6e": [20.5, 23.6, 37.7, 13.6, 4.6], "Q7i": [52.1, 38.4, 8.3, 1.2], "Q6a": [18.5, 39.2, 35.0, 6.0, 1.3], "Q7b": [48.0, 37.7, 12.2, 2.0], "Q6h": [14.9, 25.1, 45.9, 11.3, 2.8]},
+  "IN|India":{"Q7f": [55.9, 35.9, 6.8, 1.3], "Q6g": [37.7, 33.6, 18.3, 8.7, 1.7], "Q7g": [56.3, 34.5, 6.8, 2.4], "Q6e": [46.7, 33.4, 15.3, 2.6, 1.9], "Q7i": [55.1, 35.3, 8.2, 1.5], "Q6a": [41.4, 32.4, 16.2, 5.5, 4.5], "Q7b": [62.3, 30.8, 5.4, 1.4], "Q6h": [30.1, 37.7, 18.1, 6.6, 7.6]},
+  "JP|Japonsko":{"Q7f": [15.4, 38.0, 32.1, 14.5], "Q6g": [7.6, 14.0, 57.5, 13.6, 7.3], "Q7g": [29.5, 35.8, 20.7, 14.0], "Q6e": [11.5, 15.8, 47.5, 14.6, 10.5], "Q7i": [9.4, 28.2, 36.6, 25.8], "Q6a": [17.0, 30.3, 47.0, 3.8, 2.0], "Q7b": [45.3, 42.6, 9.4, 2.6], "Q6h": [7.2, 14.1, 58.9, 12.4, 7.3]},
+  "KR|Kórea":{"Q7f": [15.8, 50.0, 27.1, 7.0], "Q6g": [9.6, 34.6, 44.1, 8.3, 3.5], "Q7g": [39.0, 42.3, 14.8, 3.9], "Q6e": [13.0, 25.8, 44.6, 13.6, 2.9], "Q7i": [23.5, 50.7, 21.1, 4.7], "Q6a": [14.5, 51.0, 30.1, 3.4, 0.9], "Q7b": [45.5, 47.8, 5.3, 1.4], "Q6h": [5.7, 22.0, 60.2, 10.0, 2.1]},
+  "LT|Litva":{"Q7f": [22.2, 41.9, 22.4, 13.5], "Q6g": [9.7, 31.4, 33.6, 14.8, 10.4], "Q7g": [46.7, 35.8, 12.1, 5.3], "Q6e": [7.2, 20.8, 38.7, 20.3, 13.0], "Q7i": [26.9, 44.2, 22.2, 6.8], "Q6a": [7.2, 24.7, 54.2, 12.5, 1.5], "Q7b": [43.4, 42.0, 10.4, 4.2], "Q6h": [7.0, 26.3, 51.8, 10.1, 4.8]},
+  "LV|Lotyšsko":{"Q7f": [28.8, 35.5, 27.8, 7.9], "Q6g": [9.3, 38.2, 35.4, 11.8, 5.4], "Q7g": [44.5, 35.6, 15.7, 4.2], "Q6e": [8.7, 34.3, 25.3, 20.0, 11.7], "Q7i": [38.8, 45.4, 13.0, 2.8], "Q6a": [4.8, 26.9, 54.3, 10.6, 3.4], "Q7b": [39.1, 32.5, 19.9, 8.5], "Q6h": [7.6, 33.0, 48.1, 8.6, 2.7]},
+  "NO|Nórsko":{"Q7f": [31.6, 57.7, 9.0, 1.7], "Q6g": [3.0, 13.2, 60.9, 18.9, 4.0], "Q7g": [44.9, 33.3, 17.6, 4.2], "Q6e": [10.4, 33.8, 38.5, 12.8, 4.4], "Q7i": [23.5, 56.0, 17.8, 2.8], "Q6a": [10.1, 30.8, 45.4, 10.2, 3.5], "Q7b": [39.4, 44.0, 14.1, 2.5], "Q6h": [2.7, 10.2, 43.2, 30.0, 14.0]},
+  "NZ|Nový Zéland":{"Q7f": [12.9, 49.2, 28.7, 9.1], "Q6g": [2.7, 11.6, 46.6, 27.8, 11.3], "Q7g": [33.3, 31.4, 22.8, 12.5], "Q6e": [4.8, 15.1, 54.3, 19.3, 6.6], "Q7i": [25.9, 53.9, 16.5, 3.6], "Q6a": [13.6, 34.7, 46.4, 4.9, 0.4], "Q7b": [24.6, 47.9, 22.2, 5.3], "Q6h": [2.8, 11.2, 50.4, 26.6, 9.1]},
+  "RU|Rusko":{"Q7f": [29.3, 45.7, 19.8, 5.2], "Q6g": [12.6, 37.4, 40.1, 7.9, 2.0], "Q7g": [51.2, 35.1, 11.4, 2.2], "Q6e": [12.7, 27.9, 48.5, 7.9, 2.9], "Q7i": [38.9, 49.2, 9.2, 2.6], "Q6a": [6.6, 24.0, 57.6, 9.5, 2.3], "Q7b": [65.4, 29.7, 3.5, 1.4], "Q6h": [6.1, 20.6, 55.5, 14.5, 3.2]},
+  "SE|Švédsko":{"Q7f": [19.8, 56.5, 19.1, 4.5], "Q6g": [6.0, 18.1, 55.4, 16.1, 4.4], "Q7g": [35.3, 31.4, 23.6, 9.6], "Q6e": [12.3, 30.5, 38.4, 13.3, 5.6], "Q7i": [19.3, 56.3, 18.9, 5.5], "Q6a": [16.3, 30.1, 45.0, 6.5, 2.1], "Q7b": [24.0, 51.3, 19.0, 5.7], "Q6h": [3.0, 11.9, 50.4, 23.8, 11.0]},
+  "SI|Slovinsko":{"Q7f": [26.8, 53.2, 16.9, 3.2], "Q6g": [11.4, 33.7, 39.0, 12.7, 3.2], "Q7g": [62.0, 30.2, 6.6, 1.2], "Q6e": [7.1, 27.7, 42.9, 15.0, 7.4], "Q7i": [41.1, 51.2, 7.2, 0.5], "Q6a": [11.1, 50.1, 35.5, 2.7, 0.6], "Q7b": [37.9, 43.9, 14.2, 4.0], "Q6h": [4.2, 28.5, 51.8, 13.2, 2.3]},
+  "SK|Slovensko":{"Q7f": [33.9, 39.0, 16.5, 10.6], "Q6g": [11.4, 26.3, 34.9, 19.9, 7.4], "Q7g": [48.1, 38.8, 9.8, 3.3], "Q6e": [6.9, 22.8, 48.3, 17.6, 4.5], "Q7i": [33.7, 41.9, 16.4, 8.0], "Q6a": [15.1, 41.6, 38.4, 3.9, 0.9], "Q7b": [45.6, 41.4, 10.1, 2.9], "Q6h": [6.3, 27.9, 50.1, 13.2, 2.6]},
+  "SR|Surinam":{"Q7f": [51.8, 27.2, 12.9, 8.0], "Q6g": [38.6, 29.3, 15.0, 10.5, 6.7], "Q7g": [65.4, 24.6, 6.6, 3.4], "Q6e": [27.0, 33.9, 21.9, 11.7, 5.5], "Q7i": [67.5, 26.0, 4.7, 1.8], "Q6a": [39.6, 38.9, 15.3, 4.4, 1.8], "Q7b": [87.8, 10.2, 1.6, 0.4], "Q6h": [29.6, 28.6, 26.6, 9.9, 5.3]},
+  "TH|Thajsko":{"Q7f": [29.7, 41.6, 21.2, 7.4], "Q6g": [20.5, 38.0, 33.7, 6.3, 1.5], "Q7g": [48.7, 41.1, 6.8, 3.3], "Q6e": [12.9, 24.9, 37.9, 16.7, 7.6], "Q7i": [35.2, 47.0, 12.3, 5.5], "Q6a": [24.7, 39.4, 26.2, 8.2, 1.5], "Q7b": [60.6, 32.6, 5.5, 1.3], "Q6h": [21.6, 34.4, 39.2, 3.6, 1.2]},
+  "TR|Turecko":{"Q7f": [48.9, 35.3, 12.4, 3.4], "Q6g": [36.5, 35.2, 19.1, 6.6, 2.6], "Q7g": [55.2, 34.6, 7.9, 2.3], "Q6e": [37.9, 29.8, 23.7, 6.2, 2.4], "Q7i": [53.5, 32.5, 9.5, 4.5], "Q6a": [31.1, 31.5, 25.7, 9.7, 2.0], "Q7b": [56.8, 33.4, 7.1, 2.7], "Q6h": [30.9, 30.6, 25.9, 9.0, 3.7]},
+  "TW|Taiwan":{"Q7f": [20.5, 46.4, 26.6, 6.5], "Q6g": [11.6, 41.0, 32.8, 12.2, 2.4], "Q7g": [50.6, 35.6, 11.1, 2.7], "Q6e": [9.3, 26.5, 32.8, 23.1, 8.3], "Q7i": [31.0, 46.3, 18.2, 4.5], "Q6a": [19.1, 52.0, 19.5, 8.4, 1.0], "Q7b": [73.5, 23.6, 2.4, 0.5], "Q6h": [9.4, 34.8, 38.3, 14.5, 3.0]},
+  "US|USA":{"Q7f": [16.0, 40.9, 33.0, 10.1], "Q6g": [7.1, 23.3, 47.2, 19.0, 3.3], "Q7g": [26.8, 28.8, 25.4, 19.1], "Q6e": [13.1, 31.1, 34.7, 14.4, 6.6], "Q7i": [27.2, 49.3, 18.5, 5.0], "Q6a": [11.0, 37.4, 37.4, 12.0, 2.2], "Q7b": [32.1, 41.0, 17.8, 9.1], "Q6h": [2.6, 19.4, 48.3, 23.4, 6.2]},
+  "VE|Venezuela":{"Q7f": [57.9, 25.4, 8.3, 8.4], "Q6g": [29.7, 34.1, 23.5, 9.9, 2.8], "Q7g": [50.0, 25.4, 12.9, 11.7], "Q6e": [19.9, 22.7, 25.7, 21.5, 10.2], "Q7i": [71.7, 25.9, 1.5, 0.9], "Q6a": [19.0, 39.1, 29.7, 9.8, 2.5], "Q7b": [60.9, 17.6, 12.0, 9.5], "Q6h": [22.5, 31.2, 38.3, 7.2, 0.8]},
+  "ZA|Juž. Afrika":{"Q7f": [50.8, 34.9, 10.4, 3.9], "Q6g": [41.7, 33.1, 13.7, 6.8, 4.7], "Q7g": [44.7, 34.9, 13.8, 6.6], "Q6e": [18.7, 33.3, 29.4, 13.2, 5.4], "Q7i": [55.9, 36.0, 6.6, 1.5], "Q6a": [25.0, 40.8, 23.0, 9.6, 1.6], "Q7b": [59.4, 34.5, 4.5, 1.6], "Q6h": [18.5, 29.4, 26.4, 17.4, 8.3]},
+};
+
+/* Osi: 0–1, kde 1 = maximálne proštátny postoj.
+   Priemer normalizovaného skóre cez 4 otázky v každej osi. */
+const COUNTRY_DIMS = [
+  {"k": "AU|Austrália", "l": "Austrália", "f": "🇦🇺", "x": 0.5272, "y": 0.5592},
+  {"k": "BE|Belgicko", "l": "Belgicko", "f": "🇧🇪", "x": 0.5897, "y": 0.5707},
+  {"k": "CH|Švajčiarsko", "l": "Švajčiarsko", "f": "🇨🇭", "x": 0.5829, "y": 0.5220},
+  {"k": "CL|Čile", "l": "Čile", "f": "🇨🇱", "x": 0.8058, "y": 0.6580},
+  {"k": "CZ|Česko", "l": "Česko", "f": "🇨🇿", "x": 0.5278, "y": 0.5525},
+  {"k": "DE|Nemecko", "l": "Nemecko", "f": "🇩🇪", "x": 0.6289, "y": 0.5729},
+  {"k": "DK|Dánsko", "l": "Dánsko", "f": "🇩🇰", "x": 0.5801, "y": 0.4824},
+  {"k": "ES|Španielsko", "l": "Španielsko", "f": "🇪🇸", "x": 0.8059, "y": 0.6052},
+  {"k": "FI|Fínsko", "l": "Fínsko", "f": "🇫🇮", "x": 0.6602, "y": 0.5257},
+  {"k": "FR|Francúzsko", "l": "Francúzsko", "f": "🇫🇷", "x": 0.6143, "y": 0.5539},
+  {"k": "GB-GBN|Veľká Británia", "l": "Veľká Británia", "f": "🇬🇧", "x": 0.5810, "y": 0.5659},
+  {"k": "HR|Chorvátsko", "l": "Chorvátsko", "f": "🇭🇷", "x": 0.7816, "y": 0.6661},
+  {"k": "HU|Maďarsko", "l": "Maďarsko", "f": "🇭🇺", "x": 0.6607, "y": 0.6333},
+  {"k": "IL|Izrael", "l": "Izrael", "f": "🇮🇱", "x": 0.6921, "y": 0.6603},
+  {"k": "IN|India", "l": "India", "f": "🇮🇳", "x": 0.7981, "y": 0.7726},
+  {"k": "JP|Japonsko", "l": "Japonsko", "f": "🇯🇵", "x": 0.5059, "y": 0.6055},
+  {"k": "KR|Kórea", "l": "Kórea", "f": "🇰🇷", "x": 0.6358, "y": 0.6519},
+  {"k": "LT|Litva", "l": "Litva", "f": "🇱🇹", "x": 0.6245, "y": 0.5828},
+  {"k": "LV|Lotyšsko", "l": "Lotyšsko", "f": "🇱🇻", "x": 0.6679, "y": 0.5820},
+  {"k": "NO|Nórsko", "l": "Nórsko", "f": "🇳🇴", "x": 0.6520, "y": 0.5739},
+  {"k": "NZ|Nový Zéland", "l": "Nový Zéland", "f": "🇳🇿", "x": 0.5655, "y": 0.5476},
+  {"k": "RU|Rusko", "l": "Rusko", "f": "🇷🇺", "x": 0.7059, "y": 0.6376},
+  {"k": "SE|Švédsko", "l": "Švédsko", "f": "🇸🇪", "x": 0.6062, "y": 0.5705},
+  {"k": "SI|Slovinsko", "l": "Slovinsko", "f": "🇸🇮", "x": 0.7229, "y": 0.6170},
+  {"k": "SK|Slovensko", "l": "Slovensko", "f": "🇸🇰", "x": 0.6583, "y": 0.6278},
+  {"k": "SR|Surinam", "l": "Surinam", "f": "🇸🇷", "x": 0.7883, "y": 0.7645},
+  {"k": "TH|Thajsko", "l": "Thajsko", "f": "🇹🇭", "x": 0.7027, "y": 0.6904},
+  {"k": "TR|Turecko", "l": "Turecko", "f": "🇹🇷", "x": 0.7748, "y": 0.7352},
+  {"k": "TW|Taiwan", "l": "Taiwan", "f": "🇹🇼", "x": 0.6702, "y": 0.6740},
+  {"k": "US|USA", "l": "USA", "f": "🇺🇸", "x": 0.5697, "y": 0.5769},
+  {"k": "VE|Venezuela", "l": "Venezuela", "f": "🇻🇪", "x": 0.7695, "y": 0.6605},
+  {"k": "ZA|Juž. Afrika", "l": "Juž. Afrika", "f": "🇿🇦", "x": 0.7682, "y": 0.6829},
+];
+
+/* Rozloženie individuálnych skóre slovenských respondentov (ISSP 2016, vážené).
+   Skóre = priemer 4 normalizovaných odpovedí na danej osi; padne vždy na mriežku 1/48,
+   preto stačí 49 hodnôt = vážený podiel Slovákov (%) v každom bode mriežky.
+   x: 1013 respondentov s platnými všetkými 4 odpoveďami, y: 1063. */
+const SK_DIST = {
+  x: [
+    0.314, 0, 0, 1.041, 0.226, 0, 0.476, 0.42, 0.968, 0, 0.14, 1.257, 1.063, 0.074, 1.047, 1.166,
+    0.99, 0.113, 2.175, 2.49, 0.656, 0.807, 3.65, 1.752, 0.9, 2.57, 4.092, 4.11, 0.665, 1.502,
+    10.271, 2.374, 1.127, 7.736, 5.014, 0.843, 2.098, 4.478, 1.945, 2.57, 0.947, 1.918, 5.935, 0,
+    1.837, 8.957, 0, 0, 7.287
+  ],
+  y: [
+    0, 0, 0, 0, 0, 0, 0, 0, 0.094, 0.079, 0.084, 0, 0.387, 0.206, 0.064, 0.315, 0.609, 0.855, 0.385,
+    1.611, 1.229, 1.858, 3.105, 4.321, 2.34, 2.092, 10.31, 4.897, 1.447, 9.755, 11.55, 1.098, 6.969,
+    8.786, 0.235, 5.205, 7.292, 0, 1.599, 5.91, 0, 0.387, 1.893, 0, 0.421, 0.837, 0, 0, 1.773
+  ]
+};
+/* Percentil so stredovým poradím: podiel pod vami + polovica tých, čo majú presne to isté skóre. */
+function pctRank(arr, idx){
+  if(idx==null||!isFinite(idx)) return null;
+  const i=Math.max(0,Math.min(arr.length-1,Math.round(idx)));
+  let below=0; for(let k=0;k<i;k++) below+=arr[k];
+  return below + arr[i]/2;
+}
+
+/* Skloňovanie názvov krajín — datív („k …") a inštrumentál („s …").
+   [predložka, tvar] — predložka sa vokalizuje (k/ku, s/so). */
+const DECL = {
+  "AU|Austrália":      {d:["k","Austrálii"],      i:["s","Austráliou"]},
+  "BE|Belgicko":       {d:["k","Belgicku"],       i:["s","Belgickom"]},
+  "CH|Švajčiarsko":    {d:["k","Švajčiarsku"],    i:["so","Švajčiarskom"]},
+  "CL|Čile":           {d:["k","Čile"],           i:["s","Čile"]},
+  "CZ|Česko":          {d:["k","Česku"],          i:["s","Českom"]},
+  "DE|Nemecko":        {d:["k","Nemecku"],        i:["s","Nemeckom"]},
+  "DK|Dánsko":         {d:["k","Dánsku"],         i:["s","Dánskom"]},
+  "ES|Španielsko":     {d:["k","Španielsku"],     i:["so","Španielskom"]},
+  "FI|Fínsko":         {d:["k","Fínsku"],         i:["s","Fínskom"]},
+  "FR|Francúzsko":     {d:["k","Francúzsku"],     i:["s","Francúzskom"]},
+  "GB-GBN|Veľká Británia":{d:["k","Veľkej Británii"], i:["s","Veľkou Britániou"]},
+  "HR|Chorvátsko":     {d:["k","Chorvátsku"],     i:["s","Chorvátskom"]},
+  "HU|Maďarsko":       {d:["k","Maďarsku"],       i:["s","Maďarskom"]},
+  "IL|Izrael":         {d:["k","Izraelu"],        i:["s","Izraelom"]},
+  "IN|India":          {d:["k","Indii"],          i:["s","Indiou"]},
+  "JP|Japonsko":       {d:["k","Japonsku"],       i:["s","Japonskom"]},
+  "KR|Kórea":          {d:["ku","Kórei"],         i:["s","Kóreou"]},
+  "LT|Litva":          {d:["k","Litve"],          i:["s","Litvou"]},
+  "LV|Lotyšsko":       {d:["k","Lotyšsku"],       i:["s","Lotyšskom"]},
+  "NO|Nórsko":         {d:["k","Nórsku"],         i:["s","Nórskom"]},
+  "NZ|Nový Zéland":    {d:["k","Novému Zélandu"], i:["s","Novým Zélandom"]},
+  "RU|Rusko":          {d:["k","Rusku"],          i:["s","Ruskom"]},
+  "SE|Švédsko":        {d:["k","Švédsku"],        i:["so","Švédskom"]},
+  "SI|Slovinsko":      {d:["k","Slovinsku"],      i:["so","Slovinskom"]},
+  "SK|Slovensko":      {d:["k","Slovensku"],      i:["so","Slovenskom"]},
+  "SR|Surinam":        {d:["k","Surinamu"],       i:["so","Surinamom"]},
+  "TH|Thajsko":        {d:["k","Thajsku"],        i:["s","Thajskom"]},
+  "TR|Turecko":        {d:["k","Turecku"],        i:["s","Tureckom"]},
+  "TW|Taiwan":         {d:["k","Taiwanu"],        i:["s","Taiwanom"]},
+  "US|USA":            {d:["k","USA"],            i:["s","USA"]},
+  "VE|Venezuela":      {d:["k","Venezuele"],      i:["s","Venezuelou"]},
+  "ZA|Juž. Afrika":    {d:["k","Južnej Afrike"],  i:["s","Južnou Afrikou"]},
+};
+
+/* Škály — presné znenie zo slovenského dotazníka (SASD 2016002) */
+const SCALES = {
+  spend: {
+    opts:['Oveľa väčšie','Väčšie','Rovnaké ako v súčasnosti','Menšie','Oveľa menšie'],
+    dir: i => i<=1 ? 0 : (i===2 ? 1 : 2),
+    dirLab:['za vyššie výdavky','za zachovanie výdavkov','za nižšie výdavky'],
+    segLab:['Oveľa väčšie','Väčšie','Rovnaké','Menšie','Oveľa menšie']
+  },
+  resp: {
+    opts:['Určite áno','Skôr áno','Skôr nie','Určite nie'],
+    dir: i => i<=1 ? 0 : 1,
+    dirLab:['súhlas','nesúhlas'],
+    segLab:['Určite áno','Skôr áno','Skôr nie','Určite nie']
+  }
+};
+
+/* 8 otázok vybraných podľa rozlišovacej schopnosti (viď metodika).
+   Znenie je prevzaté zo slovenského dotazníka ISSP 2016 (TNS / Sociologický ústav SAV). */
+const QS = [
+  {id:'Q7f', s:'resp',
+   intro:'Keď sa nad tým zamyslíte, je alebo nie je podľa vášho názoru zodpovednosťou vlády…',
+   stem:'zabezpečenie slušnej životnej úrovne pre nezamestnaných?',
+   short:'Slušná životná úroveň pre nezamestnaných'},
+  {id:'Q6g', s:'spend',
+   intro:'Výdavky vlády na … by mali byť:',
+   stem:'podporu nezamestnaným',
+   short:'Výdavky na podporu nezamestnaným'},
+  {id:'Q7g', s:'resp',
+   intro:'Keď sa nad tým zamyslíte, je alebo nie je podľa vášho názoru zodpovednosťou vlády…',
+   stem:'zníženie príjmových rozdielov medzi bohatými a chudobnými?',
+   short:'Zníženie príjmových rozdielov'},
+  {id:'Q6e', s:'spend',
+   intro:'Výdavky vlády na … by mali byť:',
+   stem:'vojsko a obranu',
+   short:'Výdavky na vojsko a obranu'},
+  {id:'Q7i', s:'resp',
+   intro:'Keď sa nad tým zamyslíte, je alebo nie je podľa vášho názoru zodpovednosťou vlády…',
+   stem:'zabezpečenie slušného bývania pre tých, ktorí si to nemôžu dovoliť?',
+   short:'Slušné bývanie pre tých, čo si ho nemôžu dovoliť'},
+  {id:'Q6a', s:'spend',
+   intro:'Výdavky vlády na … by mali byť:',
+   stem:'životné prostredie',
+   short:'Výdavky na životné prostredie'},
+  {id:'Q7b', s:'resp',
+   intro:'Keď sa nad tým zamyslíte, je alebo nie je podľa vášho názoru zodpovednosťou vlády…',
+   stem:'regulácia cien?',
+   short:'Regulácia cien'},
+  {id:'Q6h', s:'spend',
+   intro:'Výdavky vlády na … by mali byť:',
+   stem:'kultúru a umenie',
+   short:'Výdavky na kultúru a umenie'},
+];
+const SPEND_NOTE = 'Nezabudnite, že ak uvediete „oveľa väčšie“, mohlo by to znamenať zvýšenie daní na ich zaplatenie.';
+
+/* Tolerancia „remízy": krajiny do TIE_TOL p. b. od najlepšej sa považujú za rovnako blízke.
+   Vplyv na to, ako často vyjde jeden víťaz (merané cez všetkých 160 000 kombinácií odpovedí):
+     0,5 p. b. → 1 víťaz v 68 % prípadov, 2–4 krajiny 32 %,  5+ krajín  1 %
+     1,0 p. b. → 1 víťaz v 45 %,          2–4 krajiny 49 %,  5+ krajín  6 %
+     1,5 p. b. → 1 víťaz v 29 %,          2–4 krajiny 54 %,  5+ krajín 18 %
+     2,0 p. b. → 1 víťaz v 18 %,          2–4 krajiny 50 %,  5+ krajín 32 %
+     2,5 p. b. → 1 víťaz v 11 %,          2–4 krajiny 42 %,  5+ krajín 47 %   ← aktuálne
+   Nižšia hodnota = častejšie jedna konkrétna krajina (pútavejšie), vyššia = opatrnejšie
+   tvrdenie o rozdieloch, ktoré sú v rámci výberovej chyby. */
+const TIE_TOL = 2.5;
+
+/* Pri otázkach o výdavkoch je znenie jedna veta s vloženou položkou
+   („Výdavky vlády na vojsko a obranu by mali byť:"), nie hlavička plus riadok.
+   V dotazníku to respondent vidí ako mriežku, kde hlavička a riadok patria k sebe. */
+const stemHtml = q => q.s==='spend'
+  ? `Výdavky vlády na <strong>${q.stem}</strong> by mali byť:`
+  : `<strong>${q.stem}</strong>`;
+const stemText = q => q.s==='spend' ? `Výdavky vlády na ${q.stem} by mali byť:` : q.stem;
+
+const sc     = q => SCALES[q.s];
+const optsOf = q => sc(q).opts;
+
+/* ══════════════ STATE ══════════════ */
+let curQ = 0, answers = {};
+
+/* ══════════════ HELPERS ══════════════ */
+const FLAGMAP = Object.fromEntries(COUNTRY_DIMS.map(c => [c.k, c.f]));
+const label = ck => ck.split('|')[1];
+const flag  = ck => FLAGMAP[ck] || '🌍';
+const qById = id => QS.find(q => q.id === id);
+
+/* Slovenské formátovanie čísel — desatinná čiarka, medzera v tisícoch */
+const n0 = v => Math.round(v).toLocaleString('sk-SK');
+const n1 = v => v.toFixed(1).replace('.', ',');
+const n2 = v => v.toFixed(2).replace('.', ',');
+
+/* Skloňovanie */
+const dBare = ck => (DECL[ck] ? DECL[ck].d[1] : label(ck));   // datív bez predložky
+const iBare = ck => (DECL[ck] ? DECL[ck].i[1] : label(ck));   // inštrumentál bez predložky
+const dPrep = ck => (DECL[ck] ? DECL[ck].d[0] : 'k');
+const iPrep = ck => (DECL[ck] ? DECL[ck].i[0] : 's');
+/* „so <em>Slovenskom</em>" */
+const insEm = ck => `${iPrep(ck)} <em>${iBare(ck)}</em>`;
+/* „k <em>Indii, Turecku a Slovinsku</em>" */
+function datListEm(cks){
+  const f = cks.map(dBare);
+  const joined = f.length > 1 ? f.slice(0,-1).join(', ') + ' a ' + f[f.length-1] : f[0];
+  return `${dPrep(cks[0])} <em>${joined}</em>`;
+}
+function joinAnd(arr){
+  return arr.length > 1 ? arr.slice(0,-1).join(', ') + ' a ' + arr[arr.length-1] : (arr[0] || '');
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'})));
+}
+
+/* % of respondents who picked the identical option */
+function similarity(ck){
+  let t=0,n=0;
+  for(const [qid,ai] of Object.entries(answers)){
+    const d=D[ck]?.[qid]; if(!d) continue;
+    t+=d[ai]; n++;
+  }
+  return n?t/n:0;
+}
+/* % of respondents in the same direction group (more/same/less, or yes/no) */
+function dirPct(dist,q,ai){
+  const f=sc(q).dir, g=f(ai);
+  return dist.reduce((a,v,i)=>a+(f(i)===g?v:0),0);
+}
+function dirSimilarity(ck){
+  let t=0,n=0;
+  for(const [qid,ai] of Object.entries(answers)){
+    const d=D[ck]?.[qid]; if(!d) continue;
+    t+=dirPct(d,qById(qid),ai); n++;
+  }
+  return n?t/n:0;
+}
+const dirName = (q,ai) => sc(q).dirLab[sc(q).dir(ai)];
+
+/* ══════════════ QUIZ ══════════════ */
+function startQuiz(){ curQ=0; answers={}; renderQ(); showScreen('screen-quiz'); }
+
+/* Segmentový ukazovateľ: jeden blok na otázku, vyplnený keď je zodpovedaná. */
+function paintProgress(){
+  const seg=document.getElementById('qh-seg');
+  if(seg) seg.innerHTML = QS.map((q,i)=>`<i class="${answers[q.id]!==undefined?'on':(i===curQ?'now':'')}"></i>`).join('');
+}
+
+function renderQ(){
+  const q=QS[curQ], S=sc(q), sel=answers[q.id]??null;
+  paintProgress();
+  document.getElementById('qh-counter').textContent = (curQ+1)+' / '+QS.length;
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="q-card">
+      ${q.s==='spend'?'':`<div class="q-intro">${q.intro}</div>`}
+      <div class="q-stem">${stemHtml(q)}</div>
+      ${q.s==='spend'?`<p class="q-intro q-spendnote">${SPEND_NOTE}</p>`:''}
+      <p class="q-hint">Vyberte jednu odpoveď:</p>
+      <div class="q-opts" role="radiogroup" aria-label="${stemText(q).replace(/"/g,'')}">
+        ${S.opts.map((o,i)=>`
+          <div class="q-opt ${sel===i?'sel':''}" role="radio" aria-checked="${sel===i?'true':'false'}"
+            tabindex="${(sel===null&&i===0)||sel===i?'0':'-1'}" onclick="pick(${i})" onkeydown="optKey(event,${i})">
+            <div class="opt-radio"></div><div class="opt-label">${o}</div>
+          </div>`).join('')}
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ()" ${curQ===0?'style="visibility:hidden"':''} aria-label="Predchádzajúca otázka">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Späť
+        </button>
+        <button class="btn-next ${sel!==null?'on':''}" onclick="nextQ()" aria-disabled="${sel===null?'true':'false'}">
+          ${curQ<QS.length-1?'Ďalšia otázka':'Zobraziť výsledky'}
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>`;
+}
+
+function optKey(e,i){
+  const n=sc(QS[curQ]).opts.length, els=document.querySelectorAll('.q-opt');
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i);return;}
+  let t=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight') t=(i+1)%n;
+  if(e.key==='ArrowUp'  ||e.key==='ArrowLeft')  t=(i-1+n)%n;
+  if(t!==null){ e.preventDefault(); pick(t); els[t]?.focus(); }
+}
+
+function pick(i){
+  answers[QS[curQ].id]=i;
+  paintProgress();
+  document.querySelectorAll('.q-opt').forEach((el,idx)=>{
+    el.classList.toggle('sel',idx===i);
+    el.setAttribute('aria-checked',idx===i?'true':'false');
+    el.setAttribute('tabindex',idx===i?'0':'-1');
+  });
+  const b=document.querySelector('.btn-next');
+  if(b){b.classList.add('on');b.setAttribute('aria-disabled','false');}
+}
+
+function prevQ(){ if(curQ>0){curQ--;renderQ();window.scrollTo({top:0,behavior:'smooth'});} }
+
+function nextQ(){
+  if(answers[QS[curQ].id]===undefined) return;
+  curQ++;
+  if(curQ>=QS.length){
+    const el=document.getElementById('interstitial'); el.classList.add('show');
+    /* Najprv zobraziť obrazovku, až potom kresliť graf — popisky sa merajú
+       cez getBBox(), čo funguje len na viditeľnom prvku. */
+    setTimeout(()=>{el.classList.remove('show');buildResults();showScreen('screen-results');buildScatter();},750);
+  } else { renderQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+/* ══════════════ SCATTER ══════════════ */
+const AX_X=['Q7f','Q7g','Q7i','Q6g'];   // sociálna ochrana a prerozdeľovanie
+const AX_Y=['Q7b','Q6a','Q6h','Q6e'];   // regulácia a verejné statky
+
+function buildScatter(){
+  const axis = ids => {
+    const v = ids.filter(id=>answers[id]!==undefined)
+                 .map(id=>{const q=qById(id),n=sc(q).opts.length;return (n-1-answers[id])/(n-1);});
+    return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null;
+  };
+  const ux=axis(AX_X), uy=axis(AX_Y);
+
+  const W=500,H=420,ML=32,MR=20,MT=20,MB=42,PW=W-ML-MR,PH=H-MT-MB;
+
+  /* Dynamický rozsah osí: základ je rozpätie krajín, ale ak je používateľ mimo,
+     os sa roztiahne tak, aby bol jeho bod vždy vnútri grafu. */
+  const cx0=COUNTRY_DIMS.map(c=>c.x), cy0=COUNTRY_DIMS.map(c=>c.y);
+  const bX0=Math.min(...cx0), bX1=Math.max(...cx0), bY0=Math.min(...cy0), bY1=Math.max(...cy0);
+  let LO=Math.min(...cx0,...cy0)-0.045, HI=Math.max(...cx0,...cy0)+0.045;
+  if(ux!==null){ LO=Math.min(LO,ux-0.05); HI=Math.max(HI,ux+0.05); }
+  if(uy!==null){ LO=Math.min(LO,uy-0.05); HI=Math.max(HI,uy+0.05); }
+  /* Je používateľ mimo rozpätia priemerov krajín? Potom sa krajiny na grafe zhluknú
+     a treba to vysvetliť — nie je to chyba, priemer krajiny je vždy krotkejší než jednotlivec. */
+  const outOfRange = (ux!==null && (ux<bX0||ux>bX1)) || (uy!==null && (uy<bY0||uy>bY1));
+
+  const px=v=>ML+(v-LO)/(HI-LO)*PW, py=v=>MT+PH-(v-LO)/(HI-LO)*PH;
+  const meanX=cx0.reduce((a,b)=>a+b,0)/cx0.length, meanY=cy0.reduce((a,b)=>a+b,0)/cy0.length;
+  const mx=px(meanX), my=py(meanY);
+
+  let svg='';
+  svg+=`<rect x="${ML}" y="${MT}" width="${mx-ML}" height="${my-MT}" fill="#fafaf6"/>`;
+  svg+=`<rect x="${mx}" y="${MT}" width="${ML+PW-mx}" height="${my-MT}" fill="#fffdf2"/>`;
+  svg+=`<rect x="${ML}" y="${my}" width="${mx-ML}" height="${MT+PH-my}" fill="#f5f6fa"/>`;
+  svg+=`<rect x="${mx}" y="${my}" width="${ML+PW-mx}" height="${MT+PH-my}" fill="#fbfaf4"/>`;
+
+  /* mriežka po 0,05 v aktuálnom rozsahu; popis pri desatinách */
+  for(let k=Math.ceil(LO*20); k<=Math.floor(HI*20); k++){
+    const v=k/20, maj=(k%2===0), x=px(v).toFixed(1), y=py(v).toFixed(1);
+    svg+=`<line x1="${x}" y1="${MT}" x2="${x}" y2="${MT+PH}" stroke="#e5e2da" stroke-width="${maj?1:.5}"/>`;
+    svg+=`<line x1="${ML}" y1="${y}" x2="${ML+PW}" y2="${y}" stroke="#e5e2da" stroke-width="${maj?1:.5}"/>`;
+    if(maj){
+      svg+=`<text x="${x}" y="${MT+PH+13}" text-anchor="middle" font-size="8.5" fill="#6f6d64">${n1(v)}</text>`;
+      svg+=`<text x="${ML-5}" y="${+y+3}" text-anchor="end" font-size="8.5" fill="#6f6d64">${n1(v)}</text>`;
+    }
+  }
+
+  const pos=[];
+  for(const c of COUNTRY_DIMS){
+    const isSK=c.k.startsWith('SK|');
+    const cxp=px(c.x), cyp=py(c.y), r=isSK?7:5;
+    pos.push({...c,cx:cxp,cy:cyp,r,isSK});
+    svg+=`<circle cx="${cxp.toFixed(1)}" cy="${cyp.toFixed(1)}" r="${r}" fill="${isSK?'#e05252':'#8a9ab5'}" stroke="${isSK?'#b02020':'#5a6a85'}" stroke-width="${isSK?2:1}" opacity="0.88" class="sc-dot" data-k="${c.k}" style="cursor:pointer"><title>${c.l}</title></circle>`;
+  }
+
+  let youX=null, youY=null;
+  if(ux!==null&&uy!==null){
+    youX=px(ux); youY=py(uy);
+    svg+=`<circle cx="${youX.toFixed(1)}" cy="${youY.toFixed(1)}" r="16" fill="none" stroke="#1a2f6e" stroke-width="1" opacity="0.2"/>`;
+    svg+=`<circle cx="${youX.toFixed(1)}" cy="${youY.toFixed(1)}" r="10" fill="none" stroke="#1a2f6e" stroke-width="1.5" opacity="0.4"/>`;
+    svg+=`<circle cx="${youX.toFixed(1)}" cy="${youY.toFixed(1)}" r="7" fill="#1a2f6e" stroke="white" stroke-width="2.5"/>`;
+  }
+  /* Ak sa graf musel roztiahnuť kvôli používateľovi, prerušovaný rám ukáže,
+     kde vôbec ležia priemery krajín — inak to vyzerá, akoby všetky boli „pri okraji". */
+  if(outOfRange){
+    const rx=px(bX0)-13, ry=py(bY1)-13, rw=px(bX1)-px(bX0)+26, rh=py(bY0)-py(bY1)+26;
+    svg+=`<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="none" stroke="#b1afa7" stroke-width="1" stroke-dasharray="4 3" rx="3"/>`;
+  }
+  svg+=`<rect x="${ML}" y="${MT}" width="${PW}" height="${PH}" fill="none" stroke="#b1afa7" stroke-width="1" rx="1"/>`;
+  const el=document.getElementById('scatter-svg');
+  el.setAttribute('font-family',"Outfit, system-ui, sans-serif");
+  el.innerHTML=svg;
+
+  /* ── Popisky sa umiestňujú až po vykreslení, s reálnym meraním šírky textu,
+        takže sa neprekrývajú ani pri inom fonte. ── */
+  const NS='http://www.w3.org/2000/svg';
+  const taken=[];   // obsadené obdĺžniky
+  for(const p of pos) taken.push({x1:p.cx-p.r-1,y1:p.cy-p.r-1,x2:p.cx+p.r+1,y2:p.cy+p.r+1});
+  const clash=(r,pad=1.5)=>taken.some(t=>r.x1<t.x2+pad&&r.x2>t.x1-pad&&r.y1<t.y2+pad&&r.y2>t.y1-pad);
+
+  function addLabel(text,x,y,{anchor='start',size=8,fill='#5b5951',weight=500,cls='',halo=false,force=false,gap=1.5}={}){
+    const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',x.toFixed(1)); t.setAttribute('y',y.toFixed(1));
+    t.setAttribute('font-size',size); t.setAttribute('font-weight',weight);
+    if(anchor!=='start') t.setAttribute('text-anchor',anchor);
+    if(cls) t.setAttribute('class',cls); else t.setAttribute('fill',fill);
+    if(halo){ t.setAttribute('stroke','#ffffff'); t.setAttribute('stroke-width','3'); t.setAttribute('paint-order','stroke'); }
+    t.textContent=text;
+    el.appendChild(t);
+    let b;
+    try { b=t.getBBox(); } catch(e){ b=null; }
+    if(!b || !b.width){                       // fallback, ak sa nedá zmerať
+      const w=text.length*size*0.58;
+      b={x:anchor==='end'?x-w:(anchor==='middle'?x-w/2:x), y:y-size*0.8, width:w, height:size};
+    }
+    const r={x1:b.x,y1:b.y,x2:b.x+b.width,y2:b.y+b.height};
+    const outside = r.x1<ML-6||r.x2>W-4||r.y1<2||r.y2>MT+PH+4;
+    if(!force && (outside || clash(r,gap))){ el.removeChild(t); return false; }
+    taken.push(r); return true;
+  }
+
+  /* „Vy" — vždy, s bielym halo; skúsi vpravo, inak vľavo */
+  if(youX!==null){
+    const right = youX + 30 < ML+PW;
+    addLabel('Vy', right?youX+12:youX-12, youY+4,
+      {anchor:right?'start':'end',size:11,fill:'#1a2f6e',weight:800,halo:true,force:true});
+  }
+
+  /* Rohové popisky sa viažu na ROZPÄTIE KRAJÍN, nie na okraje plátna.
+     Inak by sa pri vyhranenej odpovedi odplazili do prázdnych rohov a vyzeralo by to,
+     akoby všetkých 32 krajín bolo „za menšiu rolu štátu". */
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  for(const [sx,sy,t,an] of [[-1,-1,'Menšia rola štátu','start'],[ 1,-1,'Silná sociálna ochrana','end'],
+                             [ 1, 1,'Rozsiahla rola štátu','end'],[-1, 1,'Verejné statky, nie dávky','start']]){
+    const bx = sx<0 ? px(bX0) : px(bX1);          // ľavý / pravý okraj zhluku krajín
+    const by = sy<0 ? py(bY0) : py(bY1);          // dolný / horný (py je prevrátené)
+    let placed=false;
+    for(const step of [1,1.7,2.6]){               // postupne ďalej od zhluku, nech sa nekryje s bodmi
+      const x=cl(bx+sx*10*step, ML+3, ML+PW-3);
+      const y=cl(by-sy*16*step+(sy<0?8:0), MT+12, MT+PH-4);
+      if(addLabel(t,x,y,{anchor:an,cls:'sc-quad',size:9.5,gap:7})){ placed=true; break; }
+    }
+    if(!placed)                                   // radšej mierny prekryv než chýbajúca orientácia
+      addLabel(t, cl(bx+sx*26, ML+3, ML+PW-3), cl(by-sy*42+(sy<0?8:0), MT+12, MT+PH-4),
+               {anchor:an,cls:'sc-quad',size:9.5,force:true});
+  }
+
+  /* krajiny: Slovensko vždy, ostatné od najvzdialenejších od stredu */
+  const dist=p=>Math.hypot(p.x-meanX,p.y-meanY);
+  [...pos].sort((a,b)=>(b.isSK?1:0)-(a.isSK?1:0) || dist(b)-dist(a)).forEach(p=>{
+    const o={size:p.isSK?10:8, fill:p.isSK?'#b02020':'#5b5951', weight:p.isSK?800:500, halo:p.isSK};
+    const cand=[[p.r+3,3.5,'start'],[-p.r-3,3.5,'end'],[0,-p.r-3,'middle'],[0,p.r+9,'middle']];
+    for(const [dx,dy,an] of cand)
+      if(addLabel(p.l,p.cx+dx,p.cy+dy,{...o,anchor:an})) return;
+    /* Slovensko musí byť popísané vždy, aj keď je v hustom zhluku */
+    if(p.isSK) addLabel(p.l,p.cx+p.r+3,p.cy+3.5,{...o,anchor:'start',force:true});
+  });
+
+  const pb=document.getElementById('pctl');
+  if(pb){
+    const rx=pctRank(SK_DIST.x, ux===null?null:ux*48), ry=pctRank(SK_DIST.y, uy===null?null:uy*48);
+    pb.innerHTML = (rx===null||ry===null) ? '' : `
+      <div class="pctl-h">A medzi Slovákmi?</div>
+      <div class="pctl-row">V otázkach <strong>sociálnej ochrany a prerozdeľovania</strong> chcete od štátu viac než <b>${n0(rx)} %</b> ľudí na Slovensku.</div>
+      <div class="pctl-row">V otázkach <strong>regulácie a verejných statkov</strong> viac než <b>${n0(ry)} %</b> ľudí.</div>
+      <p class="pctl-note">Tu sa porovnávate s konkrétnymi ľuďmi, nie s priemermi krajín, takže to povie viac než poloha bodu na mape. Vychádza to z odpovedí vyše tisíc slovenských respondentov.</p>`;
+  }
+
+  const fn=document.getElementById('scatter-frame-note');
+  if(fn) fn.innerHTML = outOfRange
+    ? 'Vaša odpoveď je vyhranenejšia než <strong>priemer ktorejkoľvek z 32 krajín</strong>, preto sa body krajín zhlukli do prerušovaného rámu. Nie je to chyba grafu: bod krajiny je priemer z tisícok ľudí a priemer je vždy bližšie k stredu než jednotlivec. Rohové popisy hovoria, ktorým smerom sa krajina odchyľuje <strong>od priemeru krajín</strong>, nie o absolútnej veľkosti štátu. Aby sa názvy neprekrývali, popísané sú len niektoré body; na ostatné klepnite.'
+    : 'Rohové popisy hovoria, ktorým smerom sa krajina odchyľuje <strong>od priemeru všetkých 32 krajín</strong> (kríž v strede), nie o absolútnej veľkosti štátu. Dánsko je vľavo dole preto, že Dáni chcú od štátu menej než priemer týchto krajín, nie preto, že by malo malý štát. Aby sa názvy neprekrývali, popísané sú len niektoré body; na ostatné klepnite.';
+
+  document.querySelector('.sc-tooltip')?.remove();
+  const tip=document.createElement('div'); tip.className='sc-tooltip'; tip.style.opacity='0';
+  document.body.appendChild(tip);
+  const move=e=>{const t=e.touches?.[0]||e;tip.style.left=Math.min(t.clientX+14,window.innerWidth-200)+'px';tip.style.top=(t.clientY-48)+'px';};
+  const show=(e,c)=>{tip.innerHTML=`<strong>${c.f} ${c.l}</strong>Sociálna ochrana: ${n2(c.x)}<br>Verejné statky: ${n2(c.y)}`;tip.style.opacity='1';move(e);};
+  const hide=()=>tip.style.opacity='0';
+  el.querySelectorAll('.sc-dot').forEach(d=>{
+    const c=COUNTRY_DIMS.find(z=>z.k===d.dataset.k); if(!c) return;
+    d.addEventListener('mouseenter',e=>show(e,c));
+    d.addEventListener('mousemove',move);
+    d.addEventListener('mouseleave',hide);
+    d.addEventListener('touchstart',e=>{e.preventDefault();show(e,c);},{passive:false});
+    d.addEventListener('touchend',hide);
+  });
+}
+
+/* ══════════════ RESULTS ══════════════ */
+function buildResults(){
+  const SKK = Object.keys(D).find(k=>k.startsWith('SK|'));
+  const scores  = Object.fromEntries(Object.keys(D).map(k=>[k,similarity(k)]));
+  const dscores = Object.fromEntries(Object.keys(D).map(k=>[k,dirSimilarity(k)]));
+  const sorted  = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const closest = sorted[0], furthest = sorted[sorted.length-1];
+  const tied    = sorted.filter(([,v])=>closest[1]-v<=TIE_TOL);
+
+  if(closest[0]===SKK){
+    document.getElementById('res-title').innerHTML='Vaše odpovede sú <em>najpodobnejšie slovenským</em> respondentom';
+    document.getElementById('res-desc').textContent='Ste doma. Vaše postoje sa najviac prekrývajú s tým, čo odpovedali ľudia na Slovensku.';
+  } else if(tied.length>=5){
+    document.getElementById('res-title').innerHTML=`Vaše odpovede nemajú <em>jednu jasnú krajinu</em>`;
+    document.getElementById('res-desc').textContent=`Rovnako blízko máte hneď k ${tied.length} krajinám, delí ich menej než 2,5 percentuálneho bodu. Tesne najvyššiu zhodu má ${label(closest[0])}.`;
+  } else if(tied.length>1){
+    document.getElementById('res-title').innerHTML=`Najbližšie máte ${datListEm(tied.map(([k])=>k))}`;
+    document.getElementById('res-desc').textContent='Tieto krajiny sú si vo vašom prípade takmer rovnocenné. Rozdiely sú príliš malé na to, aby sa dal vyhlásiť jeden víťaz.';
+  } else {
+    document.getElementById('res-title').innerHTML=`Vaše odpovede sa najviac zhodujú ${insEm(closest[0])}`;
+    document.getElementById('res-desc').textContent='Zhodu ukazujeme dvomi spôsobmi: presne rovnaká odpoveď, a zhoda len v smere.';
+  }
+  document.getElementById('hero-nums').innerHTML=`
+    <div class="hn-item"><div class="hn-big">${n0(dscores[SKK])} %</div><div class="hn-lab">Slovákov odpovedalo v rovnakom smere ako vy</div></div>
+    <div class="hn-item secondary"><div class="hn-big">${n0(scores[SKK])} %</div><div class="hn-lab">Slovákov zvolilo presne rovnakú odpoveď</div></div>`;
+
+  let html='';
+
+  /* A. Slovensko */
+  const skQ=QS.filter(q=>answers[q.id]!==undefined && D[SKK][q.id]);
+  const modalHits=skQ.filter(q=>{const d=D[SKK][q.id];return answers[q.id]===d.indexOf(Math.max(...d));}).length;
+  const dirMaj=skQ.filter(q=>dirPct(D[SKK][q.id],q,answers[q.id])>50).length;
+  html+=`<div class="sk-card">
+    <div class="sk-card-head"><div class="sk-flag" aria-hidden="true">🇸🇰</div>
+      <div class="sk-name">Ako odpovedali na Slovensku</div></div>
+    <div class="sk-modal-row">
+      <div class="sk-modal-box"><div class="sk-modal-big">${dirMaj} z ${skQ.length}</div>
+        <div class="sk-modal-desc">otázok, kde je <strong>väčšina Slovákov na vašej strane</strong></div></div>
+      <div class="sk-modal-box"><div class="sk-modal-big">${modalHits} z ${skQ.length}</div>
+        <div class="sk-modal-desc">otázok, kde ste zvolili <strong>presne tú istú možnosť</strong> ako najpočetnejšia skupina</div></div>
+    </div>
+    <div class="sk-perq-list">${skQ.map(q=>{
+      const d=D[SKK][q.id], ai=answers[q.id], S=sc(q), mi=d.indexOf(Math.max(...d));
+      const same=ai===mi, sameDir=S.dir(ai)===S.dir(mi);
+      return `<div class="sk-perq-row">
+        <div class="sk-perq-q">${q.short}</div>
+        <div class="sk-perq-your">
+          <span class="sk-mark ${same?'mark-match':sameDir?'mark-dir':'mark-diff'}">${same?'Presná zhoda.':sameDir?'Rovnaký smer.':'Iný smer.'}</span>
+          Vy „${S.opts[ai]}“. Rovnako odpovedalo ${n0(d[ai])} % Slovákov, v rovnakom smere (${dirName(q,ai)}) ${n0(dirPct(d,q,ai))} %.
+        </div>
+        ${!same?`<div class="sk-perq-modal">Najpočetnejšia odpoveď na Slovensku: „${S.opts[mi]}“ (${n0(d[mi])} %)</div>`:''}
+      </div>`;}).join('')}</div>
+    <p class="sk-note">Percentá ukazujú, koľko ľudí na Slovensku zvolilo danú možnosť. Výsledky sú prepočítané tak, aby vzorka zodpovedala zloženiu obyvateľstva.</p>
+  </div>`;
+
+  /* B. Twin cards */
+  const avg=sorted.reduce((a,[,v])=>a+v,0)/sorted.length;
+  const near=sorted.slice(1,3).map(([k,v])=>`${label(k)} (${n0(v)} %)`).join(', ');
+  const rivals = tied.slice(1);
+  const rivalTxt = rivals.length<=3
+    ? joinAnd(rivals.map(([k])=>dBare(k)))
+    : rivals.slice(0,2).map(([k])=>dBare(k)).join(', ') + ` a ďalším ${rivals.length-2} krajinám`;
+  const tieNote = rivals.length
+    ? `<div class="tc-tie">Rozdiel oproti ${rivalTxt} je najviac ${n1(closest[1]-tied[tied.length-1][1])} p. b., takže sú vám prakticky rovnako blízke.</div>` : '';
+  const card=(k,v,cls,lab,extra)=>`<div class="twin-card ${cls}">
+      <div class="tc-label">${lab}</div><div class="tc-flag" aria-hidden="true">${flag(k)}</div><div class="tc-name">${label(k)}</div>
+      <div class="tc-pair">
+        <div class="tc-num"><div class="tc-num-big">${n0(v)} %</div><div class="tc-num-lab">zvolilo presne rovnakú odpoveď</div></div>
+        <div class="tc-num dir"><div class="tc-num-big">${n0(dscores[k])} %</div><div class="tc-num-lab">odpovedalo v rovnakom smere</div></div>
+      </div>${extra}</div>`;
+  html+=`<h3 class="sec-h">Kde sú vaše odpovede najbežnejšie?<span>Porovnanie naprieč ${sorted.length} krajinami</span></h3>
+  <div class="twin-cards">
+    ${card(closest[0],closest[1],'closest','Najväčšia zhoda odpovedí',`${tieNote}<div class="tc-ref">Priemer cez všetky krajiny: ${n0(avg)} %. Podobne blízko sú aj ${near}.</div>`)}
+    ${card(furthest[0],furthest[1],'furthest','Najmenšia zhoda odpovedí','<div class="tc-context">Menšia zhoda neznamená horšiu krajinu, len odlišné rozloženie názorov.</div>')}
+  </div>`;
+
+  /* C. Per-question — rozkliknuteľné bloky */
+  html+=`<h3 class="sec-h">Vaše odpovede otázka po otázke<span>Klepnutím na otázku zobrazíte rozloženie odpovedí vo všetkých krajinách</span></h3>`;
+  let qi=0;
+  for(const q of QS){
+    if(answers[q.id]===undefined) continue;
+    const ai=answers[q.id], S=sc(q), n=S.opts.length;
+    const rows=Object.keys(D).filter(k=>D[k][q.id])
+      .map(k=>({k,d:D[k][q.id],pct:D[k][q.id][ai],dp:dirPct(D[k][q.id],q,ai)}))
+      .sort((a,b)=>b.pct-a.pct);
+    const skRow=rows.find(r=>r.k===SKK);
+    const keep=new Set([...rows.slice(0,5).map(r=>r.k),SKK,...rows.slice(-3).map(r=>r.k)]);
+    const show=rows.filter(r=>keep.has(r.k));
+    const top=rows[0];
+    const divideAt = q.s==='spend' ? [1,2] : [1];   // draw separators after these indices
+    const topNote = top.k===SKK
+      ? ` Najvyšší podiel identických odpovedí spomedzi všetkých krajín má práve Slovensko.`
+      : ` Najvyšší podiel identických odpovedí má ${label(top.k)} (${n0(top.pct)} %).`;
+    html+=`<details class="qrb"${qi===0?' open':''}>
+      <summary class="qrb-head">
+        <div class="qrb-headmain">
+          <div class="qrb-q">${q.short}</div>
+          <div class="qrb-ans"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Vaša odpoveď: ${S.opts[ai]}</div>
+          <div class="qrb-sum">Presne rovnako odpovedalo <b>${n0(skRow.pct)} %</b> Slovákov, v rovnakom smere (${dirName(q,ai)}) ich je <b>${n0(skRow.dp)} %</b>.</div>
+        </div>
+        <svg class="qrb-chev" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="qrb-body">
+        ${q.s==='spend'?'':`<div class="qrb-intro">${q.intro}</div>`}
+        <div class="qrb-stem">${stemText(q)}</div>
+        <div class="stack-legend">
+          ${S.segLab.map((l,i)=>`<div class="sl-i"><div class="sl-dot" style="background:var(--seg${n===5?'5':'4'}-${i+1})"></div>${l}</div>`).join('')}
+          <div class="sl-i"><div class="sl-dot" style="background:var(--yellow);border:1px solid var(--charcoal)"></div>Vaša možnosť</div>
+        </div>
+        <div class="stack-head"><div></div><div>Rozloženie odpovedí</div><div>Presne</div><div>Smer</div></div>
+        ${show.map(r=>{
+          const isSk=r.k===SKK, tot=r.d.reduce((a,b)=>a+b,0)||100;
+          return `<div class="stack-row ${isSk?'hl':''}">
+            <div class="stack-country"><span class="cflag" aria-hidden="true">${flag(r.k)}</span> ${label(r.k)}</div>
+            <div class="stack-bar" title="${label(r.k)}: ${r.d.map((v,i)=>S.opts[i]+' '+n0(v)+' %').join(', ')}">
+              ${r.d.map((v,i)=>`<div class="seg s${n===5?'5':'4'}-${i+1}${divideAt.includes(i)?' divide':''}${i===ai?' you':''}" style="width:${(v/tot*100).toFixed(2)}%"></div>`).join('')}
+            </div>
+            <div class="stack-exact">${n0(r.pct)}</div>
+            <div class="stack-dir">${n0(r.dp)}</div>
+          </div>`;}).join('')}
+        <p class="stack-note">Čierne zvislé čiary oddeľujú ${q.s==='spend'?'skupiny <strong>viac / rovnako / menej</strong>':'<strong>súhlas</strong> od <strong>nesúhlasu</strong>'}. Žlto orámovaný úsek je vaša možnosť. „Presne“ = podiel identických odpovedí, „Smer“ = podiel na rovnakej strane.${topNote}</p>
+      </div></details>`;
+    qi++;
+  }
+
+  /* D. Country overview */
+  const third=Math.floor(sorted.length/3);
+  const chips=(arr,cls)=>arr.map(([k])=>`<div class="cg-chip ${cls}"><span aria-hidden="true">${flag(k)}</span> ${label(k)}</div>`).join('');
+  html+=`<h3 class="sec-h">Prehľad všetkých krajín<span>Zoradené podľa toho, ako často tam ľudia volili rovnakú odpoveď ako vy</span></h3>
+  <div class="country-map"><div class="cg-groups">
+    <div><div class="cg-group-label">Podobné odpovede</div><div class="cg-chips">${chips(sorted.slice(0,third),'sim')}</div></div>
+    <div><div class="cg-group-label">Zmiešané odpovede</div><div class="cg-chips">${chips(sorted.slice(third,2*third),'mix')}</div></div>
+    <div><div class="cg-group-label">Odlišné odpovede</div><div class="cg-chips">${chips(sorted.slice(2*third),'dif')}</div></div>
+  </div><p class="country-note">Zaradenie je <strong>relatívne</strong> a mení sa od človeka k človeku. Krajiny v „odlišnej“ skupine nie sú horšie ani lepšie; majú iné rozloženie názorov na rolu štátu.</p></div>`;
+
+  document.getElementById('res-body').innerHTML=html;
+
+  /* ── Celoplošné pásy na konci (mimo res-body, aby mohli ísť od kraja po kraj) ── */
+  let outro='';
+  outro+=`<div class="outro-restart">
+    <div class="restart-lead">Chcete skúsiť inú kombináciu odpovedí?</div>
+    <button class="btn-restart" onclick="startQuiz()">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Vyplniť kvíz znova</button>
+  </div>`;
+
+  outro+=`<div class="outro-institute"><div class="institute-card">
+    <div class="ic-heading">Sociologický ústav SAV, v. v. i.</div>
+    <div class="ic-body">Tento kvíz vychádza z dát Medzinárodného programu sociálneho výskumu (ISSP), v ktorom Slovensko zastupuje Sociologický ústav Slovenskej akadémie vied. Vďaka pravidelnému opakovaniu prieskumu sa dá sledovať, ako sa postoje menia v čase a ako sa na rovnaké otázky pozerajú ľudia v iných krajinách.</div>
+    <div class="ic-links">
+      <a class="ic-link primary" href="https://sociologia.sav.sk/" target="_blank" rel="noopener">Web ústavu</a>
+      <a class="ic-link" href="https://sasd.sav.sk/sk/data_katalog.php" target="_blank" rel="noopener">Archív dát (SASD)</a>
+      <a class="ic-link" href="https://www.gesis.org/en/issp/data-and-documentation/role-of-government/2016" target="_blank" rel="noopener">Dáta ISSP 2016</a>
+    </div>
+  </div></div>`;
+
+  /* Metodika ostáva vecná: zbalená, na úplnom spodku.
+     Poznámka pre redakciu (nie pre návštevníka): z 35 krajín v súbore ZA6900 porovnávame 32.
+     Gruzínsko (Q7f), Island (Q6e) a Filipíny (Q6g) majú v národnom dotazníku jednu z ôsmich
+     použitých otázok nepoloženú (kód 0 = NAV), takže ich nemožno merať rovnakým meradlom. */
+  outro+=`<div class="outro-method"><details class="method-box">
+    <summary class="method-head">
+      <div class="method-headmain">
+        <div class="method-h">Ako sú výsledky počítané</div>
+        <div class="data-age-badge"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Dáta sú z roku 2016, postoje sa odvtedy mohli zmeniť</div>
+      </div>
+      <svg class="method-chev" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="method-body">
+      <p>Zhodu ukazujeme <strong>dvoma spôsobmi</strong>. <em>Presná zhoda</em> je podiel ľudí, ktorí zvolili úplne rovnakú možnosť ako vy. <em>Zhoda v smere</em> je voľnejšia, spája odpovede do skupín: pri otázkach o zodpovednosti vlády na súhlas a nesúhlas, pri otázkach o výdavkoch na tri skupiny (väčšie, rovnaké, menšie).</p>
+      <p>Dáta: <a href="https://doi.org/10.4232/1.13090" target="_blank" rel="noopener">ISSP 2016 „Role of Government V“, ZA6900 v2.0.0</a>, GESIS. Vážené národnými váhami, ${sorted.length} krajín, N = 44 711. Znenie otázok je prevzaté zo slovenského dotazníka (Sociologický ústav SAV / TNS).</p>
+    </div>
+  </details></div>`;
+  document.getElementById('res-outro').innerHTML=outro;
+}
+
+</script>
+</body>
+</html>
